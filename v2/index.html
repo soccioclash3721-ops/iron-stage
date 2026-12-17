@@ -1,0 +1,1007 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#121418">
+<title>IRON STAGE G55 | O peso da história</title>
+<meta name="description" content="Strongman ao vivo na Garagem 55, Mooca. Sábado, 27 de fevereiro de 2027, a partir das 10h. Entrada franca. Jogue o Desafio Iron Stage.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --iron:#121418;--steel:#1a1d22;--steel2:#252a31;--line:#ffffff1c;
+  --chalk:#efebe3;--mute:#a3a9b1;--gold:#f2b632;--gold-hi:#ffd97a;--ember:#ff5a1f;
+  --ok:#3fbf74;--bad:#e5484d;
+  --display:"Big Shoulders Display",Impact,"Arial Narrow",sans-serif;
+  --body:"Instrument Sans",system-ui,sans-serif;
+  --pad:clamp(20px,5vw,72px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--iron);color:var(--chalk);font:17px/1.6 var(--body);overflow-x:hidden}
+a{color:inherit}
+img,svg{display:block;max-width:100%}
+h1,h2,h3,p,dl,dd{margin:0}
+button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:3px solid var(--gold-hi);outline-offset:3px}
+.skip{position:absolute;left:12px;top:-80px;z-index:100;background:var(--chalk);color:var(--iron);padding:10px 14px}
+.skip:focus{top:12px}
+
+/* header */
+header{position:fixed;inset:0 0 auto;z-index:40;transition:background .3s}
+header.solid{background:#121418eb;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:14px var(--pad)}
+.brand{font:900 26px/1 var(--display);text-decoration:none;white-space:nowrap}
+.brand b{color:var(--gold)}
+.nav nav{display:flex;gap:26px;font-size:15px;font-weight:600}
+.nav nav a{text-decoration:none;color:#d8d4cc;transition:color .2s}
+.nav nav a:hover,.nav nav a.active{color:var(--gold)}
+.menu{display:none;background:none;border:1px solid #ffffff40;padding:8px 14px;border-radius:6px}
+.progress{position:absolute;left:0;bottom:0;height:2px;width:100%;transform-origin:left;transform:scaleX(0);background:var(--gold)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border-radius:8px;
+  font:700 16px/1 var(--body);text-decoration:none;border:2px solid var(--gold);background:var(--gold);color:var(--iron);transition:background .2s,border-color .2s}
+.btn:hover{background:var(--gold-hi);border-color:var(--gold-hi)}
+.btn.line{background:transparent;color:var(--chalk);border-color:#ffffff55}
+.btn.line:hover{border-color:var(--chalk);background:#ffffff0d}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+
+/* layout */
+section{scroll-margin-top:70px}
+.wrap{padding:clamp(80px,10vw,130px) var(--pad);max-width:1440px;margin:auto}
+h2{font:900 clamp(44px,6vw,84px)/.9 var(--display);text-transform:uppercase}
+h3{font:800 clamp(24px,2.2vw,30px)/1.05 var(--display);text-transform:uppercase}
+.intro{max-width:52ch;color:#cfcac1;margin-top:18px;font-size:clamp(17px,1.4vw,19px)}
+.band{background:var(--steel)}
+
+/* hero */
+.hero-stage{position:relative;isolation:isolate;overflow:hidden;padding:clamp(96px,10vw,130px) var(--pad) clamp(40px,5vw,70px)}
+.hero-stage .glow{position:absolute;inset:-10%;z-index:-2;background:url(banner.webp) center/cover;filter:blur(40px) saturate(1.3);opacity:.45;transform:scale(1.1)}
+.hero-stage::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 70% 60% at 50% 45%,transparent 0,#121418cc 70%),linear-gradient(transparent 55%,var(--iron))}
+.hero-banner{position:relative;margin:0 auto;max-width:1500px;border-radius:clamp(10px,1.4vw,20px);overflow:hidden;
+  box-shadow:0 0 0 1px #f2b63280,0 0 60px #f2b63240,0 40px 100px #000d}
+.hero-banner img{width:100%;height:auto}
+.hero-banner .tag{position:absolute;left:clamp(10px,1.5vw,22px);top:clamp(10px,1.5vw,22px);background:var(--chalk);color:var(--iron);font:900 clamp(13px,1.4vw,20px)/1 var(--display);text-transform:uppercase;padding:7px 12px;border-radius:6px;box-shadow:0 6px 20px #0008}
+.hero{padding:clamp(30px,4vw,50px) var(--pad) 0;max-width:1440px;margin:auto}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:end}
+.date{font-weight:600;color:var(--gold-hi);margin-bottom:14px}
+h1{font:900 clamp(56px,8vw,124px)/.86 var(--display);text-transform:uppercase}
+h1 span{color:var(--gold)}
+.lede{font-size:clamp(17px,1.5vw,20px);color:#d6d2ca;max-width:42ch;margin:0 0 24px}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(40px,6vw,70px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.facts div{padding:22px 24px 22px 0}
+.facts div+div{padding-left:24px;border-left:1px solid var(--line)}
+.facts dt{font-size:14px;color:var(--mute)}
+.facts dd{font:800 26px/1.15 var(--display);text-transform:uppercase;margin-top:4px}
+.count{display:flex;align-items:baseline;gap:8px;margin-top:22px;color:var(--mute);font-size:15px}
+.count b{font:800 30px/1 var(--display);color:var(--chalk);font-variant-numeric:tabular-nums}
+
+/* evento */
+.provas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:50px}
+.prova{background:var(--steel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.prova figure{margin:0;aspect-ratio:16/10;background:#0d0f12;border-bottom:3px solid var(--gold)}
+.prova figure svg{width:100%;height:100%}
+.prova .txt{padding:22px 24px 26px}
+.prova p{color:var(--mute);margin-top:8px}
+
+/* ---------- jogo ---------- */
+.game{margin-top:44px;border-radius:16px;overflow:hidden;border:1px solid #ffffff22;background:#0d0f12;box-shadow:0 30px 80px #0009;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.stage{position:relative}
+.stage svg{width:100%;height:clamp(250px,46.7vw,560px)}
+.hud{position:absolute;inset:0;pointer-events:none;padding:14px 16px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.hud .box{background:#0d0f12d9;border:1px solid #ffffff26;border-radius:10px;padding:8px 12px;min-width:120px}
+.hud small{display:block;font-size:12px;color:var(--mute)}
+.hud b{font:800 26px/1 var(--display);font-variant-numeric:tabular-nums}
+.hud .bar{height:5px;border-radius:5px;background:#ffffff22;margin-top:6px;overflow:hidden}
+.hud .bar i{display:block;height:100%;width:0;background:var(--gold)}
+.big{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;font:900 clamp(56px,12vw,140px)/1 var(--display);color:var(--gold);text-shadow:0 6px 0 #1a130d,0 0 40px #000;opacity:0}
+.big.show{animation:bigIn .7s ease-out}
+.toast{position:absolute;left:50%;top:22%;translate:-50% 0;pointer-events:none;font:800 clamp(24px,4vw,40px)/1 var(--display);text-transform:uppercase;opacity:0;white-space:nowrap;text-shadow:0 3px 0 #000}
+.toast.show{animation:toast .8s ease-out}
+.panelg{border-top:1px solid #ffffff1c;padding:clamp(16px,2.5vw,26px)}
+.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.mode{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;background:var(--steel);border:2px solid #ffffff1f;border-radius:12px;padding:18px;transition:border-color .2s,background .2s}
+.mode:hover,.mode:focus-visible{border-color:var(--gold);background:var(--steel2)}
+.mode h3{font-size:30px}
+.lvl{font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px;background:#ffffff14}
+.lvl.f{color:#7be3a4}.lvl.m{color:var(--gold-hi)}.lvl.d{color:#ff8b8b}
+.mode p{color:var(--mute);font-size:15px;line-height:1.45}
+.mode .rec{margin-top:auto;padding-top:8px;font-size:14px;color:var(--chalk)}
+.mode .rec b{color:var(--gold)}
+.pad{display:none;align-items:center;gap:14px}
+.pad.on{display:flex}
+.hint{flex:1;color:var(--mute);font-size:15px}
+.hint kbd{font:700 13px var(--body);background:#ffffff1a;border:1px solid #ffffff33;border-radius:5px;padding:2px 7px;color:var(--chalk)}
+.key{touch-action:none;min-width:120px;min-height:84px;border-radius:14px;border:2px solid var(--gold);background:#1a1d22;font:900 26px/1 var(--display);text-transform:uppercase;transition:transform .06s,background .06s}
+.key.down{transform:scale(.95);background:var(--gold);color:var(--iron)}
+.key.wide{flex:1;max-width:340px}
+.key.next{box-shadow:0 0 0 4px #f2b63255}
+.meterg{flex:1;min-width:0}
+.meterg small{display:block;font-size:13px;color:var(--mute);margin-bottom:6px}
+.track2{position:relative;height:26px;border-radius:8px;background:#ffffff14;overflow:hidden}
+.zone{position:absolute;top:0;bottom:0;background:#3fbf7466;border-left:2px solid var(--ok);border-right:2px solid var(--ok)}
+.zone::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:4px;translate:-50% 0;background:var(--ok)}
+.marker{position:absolute;top:-2px;bottom:-2px;width:6px;border-radius:3px;background:var(--chalk);box-shadow:0 0 10px #fff}
+.force{position:absolute;inset:0 auto 0 0;width:0;background:linear-gradient(90deg,#5a636e,var(--gold))}
+.force.hot{background:linear-gradient(90deg,var(--gold),var(--bad))}
+.limits{position:absolute;inset:0;background:linear-gradient(90deg,transparent 30%,#3fbf7433 30% 90%,#e5484d55 90%)}
+.stam{height:8px;margin-top:8px}
+.stam .force{background:#5bc0ff}
+.result{display:none;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.result.on{display:flex}
+.result h3{font-size:clamp(30px,3.6vw,44px)}
+.result p{color:var(--mute);margin-top:6px}
+.medal{display:inline-block;font-weight:700;color:var(--iron);background:var(--gold);border-radius:99px;padding:3px 12px;font-size:14px;margin-left:8px;vertical-align:middle}
+.medal.prata{background:#c6ccd4}.medal.bronze{background:#d59a72}.medal.none{background:#ffffff26;color:var(--chalk)}
+.modes.off{display:none}
+
+/* programação */
+.prog{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(30px,6vw,100px);align-items:start}
+.prog .row{margin-top:30px}
+.agenda{border-top:1px solid var(--line)}
+.slot{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:22px 0;border-bottom:1px solid var(--line)}
+.slot time{font:900 40px/1 var(--display);color:var(--gold)}
+.slot p{color:var(--mute);margin-top:4px}
+.note{font-size:14px;color:var(--mute);margin-top:14px}
+
+/* garagem */
+.exp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:44px;border-radius:12px;overflow:hidden}
+.exp article{background:var(--iron);padding:28px}
+.exp p{color:var(--mute);margin-top:6px}
+.garagem .row{margin-top:30px}
+
+/* patrocínio */
+.backdrop{margin-top:44px;border-radius:14px;overflow:hidden;border:1px solid #f2b63244}
+.backdrop img{width:100%;height:auto}
+.master{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin-top:20px;color:var(--mute)}
+.master strong{font:900 28px/1 var(--display);color:var(--chalk);text-transform:uppercase}
+.rack{margin-top:60px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(30px,5vw,80px);align-items:center}
+.bar{position:relative;height:290px;display:flex;align-items:center;justify-content:center}
+.bar::before{content:"";position:absolute;left:0;right:0;top:50%;height:16px;translate:0 -50%;border-radius:8px;background:linear-gradient(#e9ecef,#8b939c 45%,#4a525c 55%,#a8b0b8)}
+.bar::after{content:"";position:absolute;left:8%;width:14px;height:44px;top:50%;translate:0 -50%;border-radius:4px;background:linear-gradient(90deg,#9aa2ab,#e9ecef,#6b737c)}
+.plates{position:relative;display:flex;align-items:center;gap:6px;margin-left:12%}
+.plate{position:relative;width:var(--w,48px);height:var(--h);border-radius:10px;border:0;padding:0;
+  background:linear-gradient(90deg,color-mix(in srgb,var(--c) 55%,#000),var(--c) 30%,color-mix(in srgb,var(--c) 80%,#fff) 50%,var(--c) 70%,color-mix(in srgb,var(--c) 50%,#000));
+  box-shadow:0 18px 30px #0009;transition:transform .3s,filter .3s;filter:saturate(.55) brightness(.75)}
+.plate span{position:absolute;inset:0;display:grid;place-items:center;writing-mode:vertical-rl;rotate:180deg;font:900 18px/1 var(--display);color:#000a;white-space:nowrap}
+.plate:hover{filter:saturate(.9) brightness(.95)}
+.plate[aria-pressed=true]{filter:none;transform:translateY(-8px);box-shadow:0 0 0 3px var(--iron),0 0 0 5px var(--c),0 20px 40px #0009}
+.tierlbl{color:var(--mute);font-size:14px}.tier .price{font:900 clamp(46px,5vw,72px)/1 var(--display);text-transform:uppercase;color:var(--c,var(--gold));margin:2px 0 16px}
+.tier ul{list-style:none;padding:0;margin:0 0 26px}
+.tier li{padding:10px 0 10px 28px;border-bottom:1px solid var(--line);position:relative}
+.tier li::before{content:"";position:absolute;left:4px;top:19px;width:12px;height:6px;border-left:2.5px solid var(--c,var(--gold));border-bottom:2.5px solid var(--c,var(--gold));rotate:-45deg}
+.compare{margin-top:50px}
+.compare summary{cursor:pointer;font-weight:700;color:var(--gold)}
+.compare .scroll{overflow:auto;margin-top:16px}
+.compare table{border-collapse:collapse;width:100%;min-width:560px;font-size:15px}
+.compare th,.compare td{padding:14px;border-bottom:1px solid var(--line);text-align:center}
+.compare th:first-child,.compare td:first-child{text-align:left}
+.compare td:not(:first-child){color:var(--gold)}
+.spons .row{margin-top:30px}
+
+/* contato */
+.contato{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,6vw,100px)}
+.contato .row{margin-top:30px}
+details{border-bottom:1px solid var(--line);padding:20px 0}
+details summary{cursor:pointer;font-weight:600;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:20px}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";font:800 26px/1 var(--display);color:var(--gold);transition:rotate .3s}
+details[open] summary::after{rotate:45deg}
+details p{color:var(--mute);margin-top:10px}
+.faq h3{margin-bottom:6px}
+footer{padding:40px var(--pad) 100px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer strong{color:var(--chalk)}
+.mobilebar{display:none}
+dialog{background:var(--steel);color:var(--chalk);border:1px solid var(--gold);border-radius:12px;padding:30px;max-width:min(90vw,480px)}
+dialog::backdrop{background:#000b}
+dialog p{color:var(--mute);margin:12px 0 22px}
+
+/* svg do jogo */
+.o{stroke:#1a130d;stroke-width:3.5;stroke-linejoin:round}
+.puff{animation:puff .55s ease-out forwards;transform-box:fill-box;transform-origin:center}
+@keyframes puff{from{opacity:.85;transform:scale(.4)}to{opacity:0;transform:translate(40px,-26px) scale(2)}}
+@keyframes bigIn{0%{opacity:0;transform:scale(1.6)}25%{opacity:1;transform:scale(1)}80%{opacity:1}100%{opacity:0}}
+@keyframes toast{0%{opacity:0;transform:translateY(10px)}20%{opacity:1;transform:none}75%{opacity:1}100%{opacity:0;transform:translateY(-14px)}}
+
+@media (max-width:1000px){
+  .hero-grid,.prog,.contato,.rack{grid-template-columns:1fr}
+  .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .facts div:nth-child(3){padding-left:0;border-left:0}
+  .facts div:nth-child(n+3){border-top:1px solid var(--line)}
+  .nav nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:#121418f5;padding:10px var(--pad) 20px;border-bottom:1px solid var(--line)}
+  .nav nav.open{display:flex}
+  .nav nav a{padding:12px 0;font-size:17px}
+  .menu{display:block}
+  .nav>.btn{display:none}
+  .exp{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:760px){
+  .provas,.modes{grid-template-columns:1fr}
+  .mode{padding:14px 16px}
+  .mode h3{font-size:26px}
+  .pad{flex-wrap:wrap}
+  .hint{flex-basis:100%;order:-1;font-size:14px}
+  .key{flex:1;min-height:92px}
+  .hud{padding:10px}
+  .hud .box{min-width:0;padding:6px 10px}
+  .hud b{font-size:22px}
+  .mobilebar{display:flex;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px var(--pad) max(10px,env(safe-area-inset-bottom));background:#121418f0;backdrop-filter:blur(10px);transform:translateY(110%);transition:transform .3s}
+  .mobilebar.show{transform:none}
+  .mobilebar.hide{transform:translateY(110%)}
+  .mobilebar .btn{flex:1;min-height:46px;font-size:15px;padding:0 10px}
+  body.playing .mobilebar{display:none}
+}
+@media (max-width:560px){
+  .exp{grid-template-columns:1fr}
+  .facts dd{font-size:21px}
+  .slot{grid-template-columns:80px 1fr}
+  .slot time{font-size:32px}
+  .bar{height:240px}
+  .plate{--w:38px!important}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#evento">Pular para o conteúdo</a>
+
+<header id="top">
+  <div class="nav">
+    <a class="brand" href="#inicio">IRON STAGE <b>G55</b></a>
+    <button class="menu" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu" aria-label="Seções">
+      <a href="#evento">O evento</a>
+      <a href="#desafio">Desafio</a>
+      <a href="#programacao">Programação</a>
+      <a href="#garagem">Garagem 55</a>
+      <a href="#patrocinio">Patrocínio</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <a class="btn" href="#desafio">Jogar o desafio</a>
+  </div>
+  <div class="progress" aria-hidden="true"></div>
+</header>
+
+<main id="inicio">
+<!-- HERO -->
+<div class="hero-stage">
+  <div class="glow" aria-hidden="true"></div>
+  <figure class="hero-banner">
+    <img src="banner.webp" width="1536" height="512" fetchpriority="high" alt="Iron Stage G55 Strongman, com Garagem 55 Mooca e Growth Supplements como patrocinadora master">
+    <span class="tag">Entrada franca</span>
+  </figure>
+</div>
+<section class="hero">
+  <div class="hero-grid">
+    <div>
+      <p class="date">Sábado, 27 de fevereiro de 2027, a partir das 10h</p>
+      <h1>O peso da <span>história.</span></h1>
+    </div>
+    <div>
+      <p class="lede">Strongman ao vivo na Garagem 55, na Mooca. Atletas contra um ônibus, um avião na arena e um museu de carros lendários em volta.</p>
+      <div class="row">
+        <a class="btn" href="#programacao">Ver a programação</a>
+        <a class="btn line" href="#desafio">Jogar o Desafio Iron Stage</a>
+      </div>
+      <p class="count" id="count" role="timer" aria-live="off">Faltam <b id="cd">—</b> dias, <b id="ch">—</b> h e <b id="cm">—</b> min</p>
+    </div>
+  </div>
+  <dl class="facts">
+    <div><dt>Data</dt><dd>27 fev 2027</dd></div>
+    <div><dt>Horário</dt><dd>A partir das 10h</dd></div>
+    <div><dt>Local</dt><dd>Garagem 55, Mooca</dd></div>
+    <div><dt>Entrada</dt><dd>Franca</dd></div>
+  </dl>
+</section>
+
+<!-- EVENTO -->
+<section class="wrap" id="evento">
+  <h2>Força sem limites</h2>
+  <p class="intro">Uma experiência que junta esporte, cultura automotiva e a família inteira, num sábado na Garagem 55.</p>
+  <div class="provas">
+    <article class="prova">
+      <figure><svg id="scBus" viewBox="150 30 960 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ilustração: atleta musculoso puxa o ônibus do Iron Stage por uma corda na arena"></svg></figure>
+      <div class="txt"><h3>Ônibus em movimento</h3><p>Um atleta, uma corda e um ônibus inteiro para arrastar pela arena.</p></div>
+    </article>
+    <article class="prova">
+      <figure><svg id="scPlane" viewBox="150 30 960 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ilustração: atleta musculoso puxa um avião por uma corda ao pôr do sol"></svg></figure>
+      <div class="txt"><h3>Avião na arena</h3><p>Um avião de verdade no meio do evento, levando as marcas parceiras para todas as fotos do dia.</p></div>
+    </article>
+    <article class="prova">
+      <figure><svg id="scAtlas" viewBox="0 0 832 520" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ilustração: atleta ergue uma pedra de atlas acima da cabeça diante da torcida">
+        <defs>
+          <radialGradient id="atSpot" cx=".5" cy=".38" r=".7"><stop offset="0" stop-color="#7a5220"/><stop offset=".55" stop-color="#241a10"/><stop offset="1" stop-color="#0f1013"/></radialGradient>
+          <radialGradient id="atStone" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#d6d0c4"/><stop offset=".65" stop-color="#8a857c"/><stop offset="1" stop-color="#55524c"/></radialGradient>
+          <linearGradient id="atBeam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe3a0" stop-opacity=".35"/><stop offset="1" stop-color="#ffe3a0" stop-opacity="0"/></linearGradient>
+        </defs>
+        <rect width="832" height="520" fill="url(#atSpot)"/>
+        <polygon points="386,0 446,0 620,440 212,440" fill="url(#atBeam)"/>
+        <path class="o" stroke-width="4" d="M190 430H642L690 474H142Z" fill="#59616b"/>
+        <path d="M196 433H636" stroke="#f2b632" stroke-width="5"/>
+        <g transform="translate(416 436) scale(.78)">
+          <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <polyline stroke="#1a130d" stroke-width="50" points="-30,-150 -42,-78 -46,-14"/><polyline stroke="#d99a6c" stroke-width="42" points="-30,-150 -42,-78 -46,-14"/>
+            <polyline stroke="#1a130d" stroke-width="50" points="30,-150 42,-78 46,-14"/><polyline stroke="#d99a6c" stroke-width="42" points="30,-150 42,-78 46,-14"/>
+          </g>
+          <path d="M-52 -96Q-44 -80 -50 -60M52 -96Q44 -80 50 -60" stroke="#1a130d" stroke-width="3" fill="none"/>
+          <g class="o" fill="#efebe3"><rect x="-66" y="-40" width="40" height="22" rx="4"/><rect x="26" y="-40" width="40" height="22" rx="4"/></g>
+          <g class="o" fill="#2b2f35"><path d="M-78 -22H-18Q-14 -22 -14 -12V0H-84V-14Q-84 -22 -78 -22Z"/><path d="M78 -22H18Q14 -22 14 -12V0H84V-14Q84 -22 78 -22Z"/></g>
+          <path class="o" stroke-width="5" fill="#1f2227" d="M-62 -176H62L66 -120Q34 -108 0 -126Q-34 -108 -66 -120Z"/>
+          <path class="o" stroke-width="5" fill="#d99a6c" d="M-50 -172C-58 -210 -88 -250 -92 -282C-94 -300 -70 -312 -40 -314H40C70 -312 94 -300 92 -282C88 -250 58 -210 50 -172Z"/>
+          <path class="o" stroke-width="5" fill="#d99a6c" d="M-40 -314Q-30 -340 -18 -342H18Q30 -340 40 -314Z"/>
+          <path fill="#b8754a" d="M-86 -270C-74 -240 -60 -210 -52 -178L-44 -178C-52 -214 -64 -246 -70 -276Z"/><path fill="#b8754a" d="M86 -270C74 -240 60 -210 52 -178L44 -178C52 -214 64 -246 70 -276Z"/>
+          <g fill="none" stroke="#1a130d" stroke-width="4" stroke-linecap="round"><path d="M-66 -282Q-36 -258 -4 -270"/><path d="M66 -282Q36 -258 4 -270"/><path d="M0 -296V-186"/></g>
+          <path class="o" fill="#1f2227" d="M-40 -174C-46 -200 -48 -226 -38 -252L-24 -254Q0 -230 24 -254L38 -252C48 -226 46 -200 40 -174Z"/>
+          <text x="0" y="-198" text-anchor="middle" font-family="Big Shoulders Display,Impact,sans-serif" font-weight="900" font-size="30" fill="#f2b632">G55</text>
+          <rect class="o" x="-64" y="-186" width="128" height="24" rx="6" fill="#7a4a24"/><rect class="o" x="-12" y="-184" width="24" height="20" rx="3" fill="#f2b632"/>
+          <path class="o" stroke-width="5" fill="#d99a6c" d="M-30 -350C-34 -386 -16 -404 0 -404C16 -404 34 -386 30 -350C28 -334 14 -324 0 -324C-14 -324 -28 -334 -30 -350Z"/>
+          <path class="o" stroke-width="5" fill="#4a2c17" d="M-30 -356C-30 -334 -16 -318 0 -318C16 -318 30 -334 30 -356C22 -344 14 -340 0 -340C-14 -340 -22 -344 -30 -356Z"/>
+          <path class="o" stroke-width="5" fill="#2a1a0e" d="M-30 -372C-34 -396 -16 -410 0 -410C16 -410 34 -396 30 -372C24 -386 12 -392 0 -392C-12 -392 -24 -386 -30 -372Z"/>
+          <path class="o" fill="#f2b632" d="M-32 -382H32V-370H-32Z"/>
+          <path d="M-20 -362L-8 -358M20 -362L8 -358" stroke="#1a130d" stroke-width="5" stroke-linecap="round"/>
+          <path d="M-18 -352Q-13 -348 -8 -352M18 -352Q13 -348 8 -352" stroke="#1a130d" stroke-width="3" fill="none"/>
+          <rect class="o" x="-13" y="-340" width="26" height="9" rx="2" fill="#fff"/><path d="M-4 -340V-331M4 -340V-331" stroke="#1a130d" stroke-width="2"/>
+          <circle class="o" stroke-width="5" cx="-84" cy="-286" r="30" fill="#d99a6c"/><circle class="o" stroke-width="5" cx="84" cy="-286" r="30" fill="#d99a6c"/>
+          <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <polyline stroke="#1a130d" stroke-width="44" points="-84,-286 -110,-352 -70,-414"/><polyline stroke="#d99a6c" stroke-width="36" points="-84,-286 -110,-352 -70,-414"/>
+            <polyline stroke="#1a130d" stroke-width="44" points="84,-286 110,-352 70,-414"/><polyline stroke="#d99a6c" stroke-width="36" points="84,-286 110,-352 70,-414"/>
+          </g>
+          <path d="M-100 -330Q-112 -350 -100 -366M100 -330Q112 -350 100 -366" stroke="#b8754a" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <circle class="o" stroke-width="5" cx="0" cy="-472" r="66" fill="url(#atStone)"/>
+          <path d="M-36 -506Q-10 -518 12 -496M20 -448Q40 -440 50 -458M-48 -452Q-34 -438 -18 -448" stroke="#00000055" stroke-width="4" fill="none"/>
+          <ellipse cx="-24" cy="-498" rx="16" ry="10" fill="#fff" opacity=".35"/>
+        </g>
+        <g id="atCrowd"></g>
+      </svg></figure>
+      <div class="txt"><h3>Encontro de gigantes</h3><p>Atletas, fãs e marcas no mesmo lugar, numa tarde inteira de força e conexão.</p></div>
+    </article>
+  </div>
+</section>
+
+<!-- DESAFIO -->
+<div class="band">
+<section class="wrap" id="desafio">
+  <h2>Desafio Iron Stage</h2>
+  <p class="intro">Escolha uma prova e puxe até a linha de chegada antes do tempo acabar. Cada prova tem um controle diferente. Funciona no celular e no computador.</p>
+
+  <div class="game" id="game">
+    <div class="stage">
+      <svg id="gsvg" viewBox="0 0 1200 560" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Jogo: atleta puxa um veículo por uma corda até a linha de chegada">
+        <defs>
+          <linearGradient id="gWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14171c"/><stop offset="1" stop-color="#2e2416"/></linearGradient>
+          <linearGradient id="gFloor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a3826"/><stop offset="1" stop-color="#2a1f15"/></linearGradient>
+          <linearGradient id="gBeam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe3a0" stop-opacity=".35"/><stop offset="1" stop-color="#ffe3a0" stop-opacity="0"/></linearGradient>
+          <pattern id="chk" width="20" height="20" patternUnits="userSpaceOnUse"><rect width="20" height="20" fill="#fff"/><rect width="10" height="10" fill="#1a130d"/><rect x="10" y="10" width="10" height="10" fill="#1a130d"/></pattern>
+        </defs>
+        <rect width="1200" height="560" fill="url(#gWall)"/>
+        <path d="M0 40H1200M0 64H1200" stroke="#3a4048" stroke-width="4"/>
+        <polygon points="280,64 320,64 470,470 130,470" fill="url(#gBeam)"/>
+        <polygon points="880,64 920,64 1070,470 730,470" fill="url(#gBeam)"/>
+        <g id="gCrowd"></g>
+        <g id="gBoards"></g>
+        <rect y="470" width="1200" height="90" fill="url(#gFloor)"/>
+        <path d="M0 470H1200" stroke="#1a130d" stroke-width="5"/>
+        <g id="gWorld"></g>
+        <g id="gVehicles"></g>
+        <path id="gRopeA" stroke="#1a130d" stroke-width="12" stroke-linecap="round"/>
+        <path id="gRopeB" stroke="#d6ae6d" stroke-width="7" stroke-linecap="round"/>
+        <path id="gRopeC" stroke="#8f6f3f" stroke-width="7" stroke-dasharray="4 7"/>
+        <g id="gAth" transform="translate(330 302) scale(1.15)"></g>
+        <g id="gFx"></g>
+      </svg>
+      <div class="hud" aria-hidden="true">
+        <div class="box"><small>Distância</small><b id="hDist">0,0</b> <small style="display:inline">/ <span id="hGoal">20</span> m</small><div class="bar"><i id="hBar"></i></div></div>
+        <div class="box" style="text-align:right"><small>Tempo</small><b id="hTime">0,0</b> <small style="display:inline">s</small></div>
+      </div>
+      <div class="big" id="big" aria-hidden="true"></div>
+      <div class="toast" id="toast" aria-hidden="true"></div>
+    </div>
+
+    <div class="panelg">
+      <p class="sr" id="live" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></p>
+      <!-- escolha de prova -->
+      <div class="modes" id="modes">
+        <button class="mode" data-mode="carro">
+          <span class="lvl f">Fácil</span>
+          <h3>Puxar o carro</h3>
+          <p>Alterne <strong>esquerda</strong> e <strong>direita</strong> o mais rápido que puder. Tocar o mesmo lado duas vezes faz o atleta tropeçar.</p>
+          <span class="rec" data-rec="carro">Seu recorde: <b>—</b></span>
+        </button>
+        <button class="mode" data-mode="onibus">
+          <span class="lvl m">Médio</span>
+          <h3>Puxar o ônibus</h3>
+          <p>Puxe no <strong>ritmo</strong>: toque quando o marcador passar pela faixa verde. Acertar o centro dá mais força.</p>
+          <span class="rec" data-rec="onibus">Seu recorde: <b>—</b></span>
+        </button>
+        <button class="mode" data-mode="aviao">
+          <span class="lvl d">Difícil</span>
+          <h3>Puxar o avião</h3>
+          <p><strong>Segure</strong> para fazer força e solte para recuperar o fôlego. Passar do limite vermelho faz a corda escorregar.</p>
+          <span class="rec" data-rec="aviao">Seu recorde: <b>—</b></span>
+        </button>
+      </div>
+
+      <!-- controles: carro -->
+      <div class="pad" id="padCarro">
+        <p class="hint">Alterne <kbd>←</kbd> <kbd>→</kbd> (ou <kbd>A</kbd> <kbd>D</kbd>) ou toque nos botões, um de cada vez.</p>
+        <button class="key" id="kL" aria-label="Passo esquerdo">◀ Esq.</button>
+        <button class="key" id="kR" aria-label="Passo direito">Dir. ▶</button>
+      </div>
+      <!-- controles: ônibus -->
+      <div class="pad" id="padOnibus">
+        <div class="meterg">
+          <small>Toque quando o marcador estiver na faixa verde (<kbd>Espaço</kbd> no teclado)</small>
+          <div class="track2"><div class="zone" id="zone"></div><div class="marker" id="marker"></div></div>
+        </div>
+        <button class="key wide" id="kPull" aria-label="Puxar">Puxar</button>
+      </div>
+      <!-- controles: avião -->
+      <div class="pad" id="padAviao">
+        <div class="meterg">
+          <small>Força: mantenha na faixa verde. Segure <kbd>Espaço</kbd> ou o botão.</small>
+          <div class="track2"><div class="limits"></div><div class="force" id="force"></div></div>
+          <div class="track2 stam"><div class="force" id="stam"></div></div>
+        </div>
+        <button class="key wide" id="kHold" aria-label="Segurar para fazer força">Segure</button>
+      </div>
+
+      <!-- resultado -->
+      <div class="result" id="result">
+        <div>
+          <h3 id="rTitle"></h3>
+          <p id="rText"></p>
+        </div>
+        <div class="row">
+          <button class="btn" id="again">Jogar de novo</button>
+          <button class="btn line" id="change">Trocar de prova</button>
+          <button class="btn line" id="shareRes">Compartilhar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- PROGRAMAÇÃO -->
+<section class="wrap prog" id="programacao">
+  <div>
+    <h2>Um sábado épico</h2>
+    <p class="intro">27 de fevereiro de 2027, a partir das 10h, na Garagem 55. Não precisa de ingresso: é só chegar.</p>
+    <div class="row">
+      <a class="btn" href="iron-stage-g55.ics" download>Adicionar ao calendário</a>
+      <button class="btn line" id="share">Compartilhar o evento</button>
+    </div>
+  </div>
+  <div>
+    <div class="agenda">
+      <div class="slot"><time>10h</time><div><h3>Abertura</h3><p>Início oficial do evento.</p></div></div>
+      <div class="slot"><time>11h*</time><div><h3>Arena Strongman</h3><p>Bloco de provas com os atletas.</p></div></div>
+      <div class="slot"><time>14h*</time><div><h3>Experiências e ativações</h3><p>Interação com as marcas parceiras.</p></div></div>
+      <div class="slot"><time>16h*</time><div><h3>Encerramento esportivo</h3><p>Últimas provas do dia.</p></div></div>
+    </div>
+    <p class="note">* Horários ilustrativos, ainda sujeitos a confirmação pela organização.</p>
+  </div>
+</section>
+
+<!-- GARAGEM -->
+<div class="band">
+<section class="wrap garagem" id="garagem">
+  <h2>Não é só uma arena</h2>
+  <p class="intro">Entre uma prova e outra, a Garagem 55 inteira está aberta. Atividades e consumo têm cobrança própria.</p>
+  <div class="exp">
+    <article><h3>Museu automotivo</h3><p>Carros e motos icônicos.</p></article>
+    <article><h3>Boliche</h3><p>Diversão entre amigos.</p></article>
+    <article><h3>Play Kids</h3><p>Experiências para as crianças.</p></article>
+    <article><h3>Steak House</h3><p>Gastronomia e parrilla.</p></article>
+    <article><h3>Bar do Rock</h3><p>Atmosfera temática.</p></article>
+    <article><h3>Lanchonete</h3><p>Uma pausa entre as atrações.</p></article>
+  </div>
+  <div class="row">
+    <a class="btn line" href="https://garagem55mooca.com.br/" target="_blank" rel="noopener">Site da Garagem 55</a>
+    <a class="btn line" href="https://www.instagram.com/garagem55mooca/" target="_blank" rel="noopener">Instagram da Garagem 55</a>
+  </div>
+</section>
+</div>
+
+<!-- PATROCÍNIO -->
+<section class="wrap spons" id="patrocinio">
+  <h2>Sua marca na barra</h2>
+  <p class="intro">Conecte sua marca ao universo Strongman. Escolha uma anilha para ver o que cada cota entrega. Os valores ficam na página de patrocínio, junto com o formulário de contato.</p>
+  <div class="backdrop"><img src="banner.webp" width="1536" height="512" alt="Backdrop oficial do Iron Stage G55" loading="lazy"></div>
+  <p class="master"><strong>Growth Supplements</strong> Patrocinadora master, com divulgação do evento no canal Growth TV.</p>
+  <div class="rack">
+    <div class="bar" role="group" aria-label="Cotas de patrocínio">
+      <div class="plates">
+        <button class="plate" style="--c:#f5d58c;--h:270px;--w:56px" data-i="0" aria-pressed="true"><span>Diamond Plus</span></button>
+        <button class="plate" style="--c:#d9af48;--h:220px;--w:50px" data-i="1" aria-pressed="false"><span>Ouro</span></button>
+        <button class="plate" style="--c:#c6ccd4;--h:175px;--w:44px" data-i="2" aria-pressed="false"><span>Prata</span></button>
+        <button class="plate" style="--c:#d59a72;--h:135px;--w:40px" data-i="3" aria-pressed="false"><span>Bronze</span></button>
+      </div>
+    </div>
+    <div class="tier" id="tier" aria-live="polite"></div>
+  </div>
+  <details class="compare">
+    <summary>Comparar os benefícios das quatro cotas</summary>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Benefício</th><th>Diamond Plus</th><th>Ouro</th><th>Prata</th><th>Bronze</th></tr></thead>
+        <tbody>
+          <tr><td>Backdrop oficial</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+          <tr><td>Locução</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+          <tr><td>Adesivo no ônibus</td><td>✓</td><td>✓</td><td>✓</td><td>—</td></tr>
+          <tr><td>Adesivo no avião</td><td>✓</td><td>—</td><td>—</td><td>—</td></tr>
+          <tr><td>Vídeos de patrocinadores</td><td>✓</td><td>—</td><td>—</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </details>
+  <div class="row"><a class="btn" href="patrocinio.html" target="_blank" rel="noopener">Ver valores e falar com a produção</a></div>
+</section>
+
+<!-- CONTATO -->
+<div class="band">
+<section class="wrap contato" id="contato">
+  <div>
+    <h2>Vem sentir a força</h2>
+    <p class="intro">Garagem 55, Mooca, São Paulo.</p>
+    <div class="row">
+      <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Garagem+55+Mooca" target="_blank" rel="noopener">Abrir no Google Maps</a>
+      <a class="btn line" href="patrocinio.html?cota=Contato%20geral#contato" target="_blank" rel="noopener">Falar com a produção</a>
+    </div>
+  </div>
+  <div class="faq">
+    <h3>Perguntas frequentes</h3>
+    <details><summary>Preciso comprar ingresso?</summary><p>Não. A entrada do evento é franca.</p></details>
+    <details><summary>Qual é a programação?</summary><p>A agenda detalhada ainda será confirmada pela organização.</p></details>
+    <details><summary>As atividades da Garagem 55 são gratuitas?</summary><p>Não necessariamente. Atividades e consumo da Garagem 55 podem ter cobrança própria.</p></details>
+    <details><summary>Como patrocinar?</summary><p>Veja os benefícios das quatro cotas na seção de patrocínio. Valores, proposta em PDF e formulário de contato ficam na <a href="patrocinio.html" target="_blank" rel="noopener">página de patrocínio</a>.</p></details>
+  </div>
+</section>
+</div>
+</main>
+
+<footer>
+  <strong>IRON STAGE G55</strong>, uma realização GZ Iron e Garagem 55.<br>
+  Protótipo de apresentação. A programação é ilustrativa e nenhum dado é coletado; os recordes do jogo ficam salvos só no seu aparelho.
+</footer>
+
+<div class="mobilebar" id="mbar">
+  <a class="btn" href="#desafio">Jogar</a>
+  <a class="btn line" href="#contato">Como chegar</a>
+</div>
+
+<dialog id="modal">
+  <h3 id="chosen"></h3>
+  <p>Esta é uma demonstração do contato comercial. O canal oficial da produtora entra na versão final.</p>
+  <form method="dialog"><button class="btn">Entendi</button></form>
+</dialog>
+
+<script>
+(() => {
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+
+/* ---------- site ---------- */
+const menu = $('.menu'), nav = $('#menu');
+menu.onclick = () => { const o = nav.classList.toggle('open'); menu.setAttribute('aria-expanded', o); };
+nav.onclick = e => { if (e.target.closest('a')) { nav.classList.remove('open'); menu.setAttribute('aria-expanded', 'false'); } };
+
+const target = Date.parse('2027-02-27T10:00:00-03:00');
+function tick() {
+  const t = Math.max(0, Math.floor((target - Date.now()) / 60000));
+  $('#cd').textContent = Math.floor(t / 1440); $('#ch').textContent = Math.floor(t / 60) % 24; $('#cm').textContent = t % 60;
+}
+tick(); setInterval(tick, 15000);
+
+const header = $('#top'), prog = $('.progress'), mbar = $('#mbar');
+function onScroll() {
+  const y = scrollY;
+  header.classList.toggle('solid', y > 30);
+  prog.style.transform = `scaleX(${y / Math.max(1, document.documentElement.scrollHeight - innerHeight)})`;
+  mbar.classList.toggle('show', y > innerHeight * .6);
+}
+addEventListener('scroll', onScroll, { passive: true }); onScroll();
+if ('IntersectionObserver' in window) {
+  const act = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) $$('#menu a').forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id)); }), { rootMargin: '-40% 0px -55% 0px' });
+  $$('main section[id]').forEach(s => act.observe(s));
+}
+
+const tiers = [
+  { n: 'Diamond Plus', c: '#f5d58c', b: ['Backdrop oficial e locução', 'Adesivos no avião e no ônibus', 'Menções nos vídeos de patrocinadores'] },
+  { n: 'Ouro', c: '#d9af48', b: ['Backdrop oficial e locução', 'Adesivo no ônibus'] },
+  { n: 'Prata', c: '#c6ccd4', b: ['Backdrop oficial e locução', 'Adesivo no ônibus'] },
+  { n: 'Bronze', c: '#d59a72', b: ['Backdrop oficial e locução'] }
+];
+function showTier(i) {
+  const t = tiers[i], el = $('#tier');
+  $$('.plate').forEach((b, j) => b.setAttribute('aria-pressed', j === i));
+  el.style.setProperty('--c', t.c);
+  el.innerHTML = `<p class="tierlbl">Cota</p><div class="price">${t.n}</div><ul>${t.b.map(x => `<li>${x}</li>`).join('')}</ul><a class="btn" href="patrocinio.html?cota=${encodeURIComponent(t.n)}#contato" target="_blank" rel="noopener">Quero a cota ${t.n}</a>`;
+}
+$$('.plate').forEach(b => b.onclick = () => showTier(+b.dataset.i));
+showTier(0);
+document.addEventListener('click', e => {
+  const b = e.target.closest('.interest');
+  if (b) { $('#chosen').textContent = b.dataset.tier; $('#modal').showModal(); }
+});
+async function shareText(text, btn, done) {
+  try {
+    if (navigator.share) await navigator.share({ title: 'Iron Stage G55', text, url: location.href });
+    else { await navigator.clipboard.writeText(text + ' ' + location.href); btn.textContent = done; }
+  } catch (err) { if (err.name !== 'AbortError') prompt('Copie o texto:', text); }
+}
+$('#share').onclick = () => shareText('Iron Stage G55 Strongman: 27/02/2027, a partir das 10h, na Garagem 55 (Mooca, SP). Entrada franca!', $('#share'), 'Link copiado');
+
+/* ---------- jogo: desenho ---------- */
+const OL = '#1a130d', SK = '#d99a6c', SD = '#b8754a';
+function leg(c, skin, shade) {
+  return `<g class="th${c}">
+    <path class="o" fill="${skin}" d="M-19 -10C-30 18 -27 56 -13 80L12 80C22 56 24 18 17 -10Z"/>
+    <path fill="${shade}" d="M8 0C14 24 14 52 8 74L12 78C20 54 21 22 15 -2Z"/>
+    <path d="M-16 30Q-8 46 -10 66" stroke="${OL}" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <path class="o" fill="#1f2227" d="M-22 -16H19V36Q-2 44 -22 36Z"/>
+    <g transform="translate(0 74)"><g class="sh${c}">
+      <path class="o" fill="${skin}" d="M-11 -6C-13 18 -10 40 -8 58L8 58C12 40 26 14 13 -6Z"/>
+      <path fill="${shade}" d="M8 4C16 16 16 32 9 48L11 50C20 34 21 14 12 2Z"/>
+      <rect class="o" x="-11" y="42" width="21" height="14" fill="#efebe3"/>
+      <path class="o" fill="#2b2f35" d="M-9 52L-40 58Q-47 62 -45 74H12Q14 60 8 52Z"/>
+      <path d="M-44 70H11" stroke="#f2b632" stroke-width="3"/>
+    </g></g></g>`;
+}
+function arm(c, skin, shade) {
+  return `<g class="ar${c}">
+    <path class="o" fill="${skin}" d="M-15 -4C-26 8 -25 34 -14 48C-8 56 8 56 12 46C18 30 18 8 12 -6Z"/>
+    <path fill="${shade}" d="M6 0C13 14 13 34 8 46L11 47C17 32 17 12 11 -2Z"/>
+    <path d="M-20 22Q-24 34 -14 44" stroke="${OL}" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <circle class="o" cx="-1" cy="-4" r="17" fill="${skin}"/>
+    <g transform="translate(0 50)"><g class="fa${c}">
+      <path class="o" fill="${skin}" d="M-13 -6C-17 12 -12 32 -8 44L8 44C12 32 16 12 12 -6Z"/>
+      <rect class="o" x="-10" y="30" width="20" height="9" fill="#f2b632"/>
+      <circle class="o" cx="0" cy="48" r="12" fill="${skin}"/>
+    </g></g></g>`;
+}
+function head() {
+  return `<path class="o" fill="${SK}" d="M20 -4C22 -26 6 -36 -10 -32C-24 -28 -28 -14 -26 -4L-33 4L-25 8C-26 16 -24 24 -16 28C-4 34 14 30 20 14Z"/>
+    <path class="o" fill="#4a2c17" d="M-25 8C-24 22 -12 34 4 32C14 30 20 20 20 6C10 14 0 16 -10 12L-14 16L-20 10Z"/>
+    <path class="o" fill="#2a1a0e" d="M-14 -30C-2 -40 18 -34 21 -14C22 -6 20 0 19 4C14 -6 12 -14 4 -18C-4 -20 -12 -24 -14 -30Z"/>
+    <path class="o" fill="#f2b632" d="M-22 -22L21 -15L21 -7L-25 -13Z"/>
+    <ellipse class="o" cx="8" cy="0" rx="5" ry="7" fill="${SD}"/>
+    <path d="M-23 -10L-8 -6" stroke="#2a1a0e" stroke-width="4.5" stroke-linecap="round"/>
+    <path d="M-20 -3Q-15 -6 -10 -3" stroke="${OL}" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <rect class="o" x="-29" y="8" width="13" height="7" rx="2" fill="#fff" stroke-width="2.5"/>
+    <path d="M-24 8V15M-20 8V15" stroke="${OL}" stroke-width="1.5"/>`;
+}
+const RIG = `<g class="bob">
+  <g transform="translate(8 0)">${leg('B', SD, '#9a5f3a')}</g>
+  <g class="torso" transform="rotate(-48)">
+    <g transform="translate(10 -100)">${arm('B', SD, '#9a5f3a')}</g>
+    <path class="o" fill="${SK}" d="M-14 -150H10V-112H-14Z"/>
+    <path class="o" fill="${SK}" d="M-6 -118C4 -140 30 -136 40 -116L26 -104Z"/>
+    <path class="o" fill="${SK}" d="M-20 4C-28 -20 -42 -60 -42 -94C-42 -120 -18 -132 8 -130C32 -128 44 -112 42 -92C40 -60 30 -24 20 4Z"/>
+    <path fill="${SD}" d="M14 0C24 -30 32 -62 34 -96L40 -98C42 -62 32 -24 21 3Z"/>
+    <path d="M-40 -70Q-24 -60 -14 -76M-36 -48Q-26 -40 -18 -50" stroke="${OL}" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <path class="o" fill="#1f2227" d="M-20 4C-26 -24 -32 -56 -32 -82L-20 -88L-12 -66L12 -70L20 -98L34 -92C33 -60 28 -24 20 4Z"/>
+    <text x="2" y="-40" text-anchor="middle" font-family="Big Shoulders Display,Impact,sans-serif" font-weight="900" font-size="22" fill="#f2b632">G55</text>
+    <rect class="o" x="-27" y="-18" width="54" height="20" rx="5" fill="#7a4a24"/><rect class="o" x="-8" y="-16" width="14" height="16" rx="2" fill="#f2b632"/>
+    <g transform="translate(-6 -150) rotate(44)">${head()}</g>
+  </g>
+  ${leg('A', SK, SD)}
+  <g class="torso2" transform="rotate(-48)"><g transform="translate(-16 -100)">${arm('A', SK, SD)}</g></g>
+</g>`;
+$('#gAth').innerHTML = RIG;
+
+function wheel(cx, cy, r, hub = '#c9ced4') {
+  return `<g class="gw" data-cx="${cx}" data-cy="${cy}" data-r="${r}"><circle class="o" cx="${cx}" cy="${cy}" r="${r}" fill="#2b2f35"/><circle class="o" cx="${cx}" cy="${cy}" r="${r * .48}" fill="${hub}"/><path d="M${cx} ${cy - r * .8}V${cy + r * .8}M${cx - r * .8} ${cy}H${cx + r * .8}" stroke="#59616b" stroke-width="${Math.max(3, r * .1)}"/><circle cx="${cx}" cy="${cy}" r="${r * .14}" fill="#1a130d"/></g>`;
+}
+const VEH = {
+  carro: { hitch: [556, 420], svg: `<g transform="translate(560 248) scale(1.3)">
+      <path class="o" stroke-width="4" fill="#f2b632" d="M0 140L18 112L70 108L96 74Q100 66 110 66H176Q186 66 192 74L214 108L282 112Q296 114 298 128L300 140Q300 150 290 150H10Q0 150 0 140Z"/>
+      <path class="o" stroke-width="3" fill="#2b4a63" d="M104 78H148V106H90ZM156 78H184L204 106H156Z"/>
+      <path d="M8 128H40" stroke="#ff5a1f" stroke-width="5"/><circle class="o" cx="12" cy="120" r="7" fill="#fff4cc"/>
+      <text x="150" y="136" text-anchor="middle" font-family="Big Shoulders Display,Impact,sans-serif" font-weight="900" font-size="20" fill="#1a130d">G55</text>
+    </g>${wheel(640, 432, 30)}${wheel(872, 432, 32)}` },
+  onibus: { hitch: [560, 400], svg: `<g transform="translate(-126 -98)">
+      <path class="o" stroke-width="5" fill="#f2b632" d="M700 300Q700 250 750 250H1400Q1440 250 1440 290V500Q1440 520 1420 520H720Q700 520 700 500Z"/>
+      <path fill="#d89a1c" d="M700 470H1440V500Q1440 520 1420 520H720Q700 520 700 500Z"/>
+      <rect class="o" x="740" y="236" width="660" height="18" rx="6" fill="#59616b"/>
+      <path class="o" fill="#2b4a63" d="M708 300Q710 266 744 264H782V402H708Z"/>
+      <g class="o" fill="#2b4a63"><rect x="800" y="276" width="92" height="96" rx="12"/><rect x="905" y="276" width="92" height="96" rx="12"/><rect x="1010" y="276" width="92" height="96" rx="12"/><rect x="1115" y="276" width="92" height="96" rx="12"/><rect x="1220" y="276" width="92" height="96" rx="12"/></g>
+      <rect class="o" x="700" y="410" width="740" height="20" fill="#1a130d"/>
+      <text x="1010" y="474" text-anchor="middle" font-family="Big Shoulders Display,Impact,sans-serif" font-weight="900" font-size="44" fill="#1a130d">IRON STAGE G55</text>
+      <circle class="o" cx="724" cy="452" r="14" fill="#fff4cc"/>
+      <rect class="o" x="686" y="488" width="40" height="28" rx="7" fill="#9aa2ab"/>
+      <path d="M816 520A58 58 0 0 1 932 520M1244 520A58 58 0 0 1 1360 520" fill="#1a130d"/>
+    </g>${wheel(748, 422, 48)}${wheel(1176, 422, 48)}` },
+  aviao: { hitch: [642, 412], svg: `<g transform="translate(54 -88)">
+      <path class="o" stroke-width="5" fill="#e6e9ed" d="M1020 380L1100 292H1150L1132 384Z"/>
+      <path class="o" fill="#f2b632" d="M1098 300H1148L1140 330H1072Z"/>
+      <path class="o" stroke-width="5" fill="#eef1f4" d="M520 452C520 412 560 394 620 392L1040 380C1080 384 1090 420 1070 440L1050 450L600 472C560 472 520 466 520 452Z"/>
+      <path d="M528 440L1064 430" stroke="#f2b632" stroke-width="12"/><path d="M530 455L1050 444" stroke="#ff5a1f" stroke-width="5"/>
+      <path class="o" fill="#2b4a63" d="M548 420Q570 398 612 396L618 420Z"/>
+      <g class="o" fill="#2b4a63" stroke-width="3"><circle cx="680" cy="412" r="10"/><circle cx="730" cy="410" r="10"/><circle cx="780" cy="408" r="10"/><circle cx="830" cy="406" r="10"/><circle cx="880" cy="404" r="10"/><circle cx="930" cy="402" r="10"/><circle cx="980" cy="400" r="10"/></g>
+      <text x="990" y="434" font-family="Big Shoulders Display,Impact,sans-serif" font-weight="900" font-size="26" fill="#1a130d">G55</text>
+      <path class="o" fill="#c9ced4" d="M1040 384L1160 376L1166 396L1050 402Z"/>
+      <path class="o" stroke-width="5" fill="#c9ced4" d="M730 448L980 440L930 490L770 494Z"/>
+      <path d="M590 466V512M800 482V514" stroke="#1a130d" stroke-width="10"/><path d="M590 466V512M800 482V514" stroke="#9aa2ab" stroke-width="5"/>
+      <rect class="o" x="506" y="430" width="20" height="26" rx="7" fill="#59616b"/>
+      <ellipse class="o" cx="514" cy="443" rx="9" ry="80" fill="#c9ced4" transform="rotate(18 514 443)"/>
+      <circle class="o" cx="512" cy="443" r="10" fill="#f2b632"/>
+    </g>${wheel(644, 446, 22)}${wheel(854, 444, 26)}` }
+};
+
+/* cenário: torcida e placas (com paralaxe) */
+let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+(() => {
+  let s = '';
+  const shirts = ['#8a2a20', '#2a4f8a', '#8a6a20', '#5a5f66', '#2a6a48'];
+  for (let x = -1400; x < 1400; x += 36 + rnd() * 16) {
+    const y = 400 + rnd() * 10;
+    s += `<g opacity=".75"><path d="M${x - 16} ${y + 40}V${y + 6}Q${x - 16} ${y - 6} ${x} ${y - 6}Q${x + 16} ${y - 6} ${x + 16} ${y + 6}V${y + 40}Z" fill="${shirts[Math.floor(rnd() * shirts.length)]}"/><circle cx="${x}" cy="${y - 20}" r="12" fill="#7a5a44"/></g>`;
+  }
+  $('#gCrowd').innerHTML = s;
+  const boards = [['IRON STAGE G55', '#f2b632', OL], ['GARAGEM 55', '#1f2227', '#f2b632'], ['GROWTH TV', '#c8301e', '#fff'], ['ENTRADA FRANCA', '#efebe3', OL]];
+  let b = '';
+  for (let i = -4; i < 4; i++) { const d = boards[(i + 8) % 4]; b += `<rect class="o" x="${i * 360 + 4}" y="420" width="352" height="50" rx="6" fill="${d[1]}"/><text x="${i * 360 + 180}" y="456" text-anchor="middle" font-family="Big Shoulders Display,Impact,sans-serif" font-weight="900" font-size="30" fill="${d[2]}">${d[0]}</text>`; }
+  $('#gBoards').innerHTML = b;
+})();
+
+/* ---------- jogo: regras ---------- */
+const MODES = {
+  carro: { name: 'carro', dist: 20, time: 30, medals: [8.5, 12, 17] },
+  onibus: { name: 'ônibus', dist: 20, time: 40, medals: [12, 17, 24] },
+  aviao: { name: 'avião', dist: 20, time: 60, medals: [13, 17, 25] }
+};
+const PPM = 60, ATH_X = 330, FOOT_X = 320;
+const G = { state: 'menu', mode: null, d: 0, v: 0, t: 0, phase: 0, last: 0, side: null, stun: 0,
+  marker: 0, mdir: 1, zoneC: .5, zoneW: .22, armed: true, holding: false, force: 0, stam: 1, red: 0 };
+
+const els = { world: $('#gWorld'), boards: $('#gBoards'), crowd: $('#gCrowd'), veh: $('#gVehicles'), fx: $('#gFx'),
+  ropes: [$('#gRopeA'), $('#gRopeB'), $('#gRopeC')], bob: $('#gAth .bob'),
+  thA: $('#gAth .thA'), shA: $('#gAth .shA'), thB: $('#gAth .thB'), shB: $('#gAth .shB'),
+  arA: $('#gAth .arA'), faA: $('#gAth .faA'), arB: $('#gAth .arB'), faB: $('#gAth .faB'),
+  dist: $('#hDist'), goal: $('#hGoal'), bar: $('#hBar'), time: $('#hTime'), big: $('#big'), toast: $('#toast'), live: $('#live') };
+
+function lerpKeys(keys, p) {
+  p = ((p % 1) + 1) % 1;
+  for (let i = 1; i < keys.length; i++) if (p <= keys[i][0]) { const [p0, a] = keys[i - 1], [p1, b] = keys[i]; return a + (b - a) * (p - p0) / (p1 - p0); }
+  return keys[keys.length - 1][1];
+}
+const TH = [[0, 20], [.6, -40], [1, 20]], SH = [[0, -4], [.55, -14], [.72, -78], [.9, -30], [1, -4]];
+function pose() {
+  const p = G.phase, rot = (el, a) => el.setAttribute('transform', `rotate(${a.toFixed(1)})`);
+  rot(els.thA, lerpKeys(TH, p)); rot(els.shA, lerpKeys(SH, p));
+  rot(els.thB, lerpKeys(TH, p + .5)); rot(els.shB, lerpKeys(SH, p + .5));
+  const c = Math.cos(2 * Math.PI * p);
+  rot(els.arB, 52.5 - 42.5 * c); rot(els.faB, 52.5 + 22.5 * c);
+  rot(els.arA, 52.5 + 42.5 * c); rot(els.faA, 52.5 - 22.5 * c);
+  const strain = G.state === 'play' && G.v < .15 ? Math.sin(performance.now() / 40) * 1.2 : 0;
+  const bob = -5 * (.5 - .5 * Math.cos(4 * Math.PI * p)) + strain;
+  els.bob.setAttribute('transform', `translate(${strain.toFixed(1)} ${bob.toFixed(1)})`);
+  // corda: do cinto até o engate do veículo
+  const bx = ATH_X + 10.3 * 1.15, by = 302 + (-20.4 + bob) * 1.15;
+  const h = VEH[G.mode || 'onibus'].hitch;
+  els.ropes.forEach(r => r.setAttribute('d', `M${bx.toFixed(1)} ${by.toFixed(1)}L${h[0]} ${h[1]}`));
+}
+function buildWorld() {
+  const D = MODES[G.mode].dist; let s = '';
+  for (let x = FOOT_X - D * PPM - 600; x < 1400; x += 120) s += `<rect x="${x}" y="510" width="60" height="8" rx="4" fill="#efebe3" opacity=".3"/>`;
+  for (let m = 5; m < D; m += 5) { const x = FOOT_X - m * PPM; s += `<path d="M${x} 470V552" stroke="#efebe3" stroke-opacity=".45" stroke-width="3" stroke-dasharray="8 6"/><text x="${x}" y="545" text-anchor="middle" font-family="Big Shoulders Display,Impact,sans-serif" font-weight="800" font-size="22" fill="#efebe3" opacity=".7">${m} m</text>`; }
+  s += `<rect x="${FOOT_X - 6}" y="470" width="12" height="90" fill="#efebe3" opacity=".6"/>`;
+  const fx = FOOT_X - D * PPM;
+  s += `<rect class="o" x="${fx - 14}" y="470" width="28" height="90" fill="url(#chk)"/><path d="M${fx} 470V300" stroke="#1a130d" stroke-width="8"/><path d="M${fx} 470V300" stroke="#c9ced4" stroke-width="4"/><path class="o" d="M${fx} 302H${fx - 110}L${fx - 90} 330L${fx - 110} 358H${fx}Z" fill="#f2b632"/><text x="${fx - 52}" y="338" text-anchor="middle" font-family="Big Shoulders Display,Impact,sans-serif" font-weight="900" font-size="26" fill="#1a130d">CHEGADA</text>`;
+  els.world.innerHTML = s;
+  els.veh.innerHTML = VEH[G.mode].svg;
+  els.wheels = [...els.veh.querySelectorAll('.gw')];
+}
+function render() {
+  const off = G.d * PPM;
+  els.world.setAttribute('transform', `translate(${off.toFixed(1)} 0)`);
+  els.boards.setAttribute('transform', `translate(${(off * .45).toFixed(1)} 0)`);
+  els.crowd.setAttribute('transform', `translate(${(off * .3).toFixed(1)} 0)`);
+  (els.wheels || []).forEach(w => w.setAttribute('transform', `rotate(${(-off / +w.dataset.r * 57.3).toFixed(1)} ${w.dataset.cx} ${w.dataset.cy})`));
+  els.veh.setAttribute('transform', G.v > .2 ? `translate(0 ${(Math.sin(performance.now() / 60) * 1.5).toFixed(1)})` : '');
+  pose();
+  const D = MODES[G.mode || 'onibus'].dist;
+  els.dist.textContent = Math.min(G.d, D).toFixed(1).replace('.', ',');
+  els.bar.style.width = (100 * Math.min(1, G.d / D)) + '%';
+  els.time.textContent = G.t.toFixed(1).replace('.', ',');
+}
+function puff() {
+  const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+  c.setAttribute('cx', 300 + Math.random() * 120); c.setAttribute('cy', 466); c.setAttribute('r', 8 + Math.random() * 6);
+  c.setAttribute('fill', '#efebe3'); c.setAttribute('class', 'puff o'); c.setAttribute('stroke-width', '2.5');
+  els.fx.appendChild(c); setTimeout(() => c.remove(), 600);
+}
+function flash(el, text, color) { el.textContent = text; if (color) el.style.color = color; el.classList.remove('show'); void el.offsetWidth; el.classList.add('show'); }
+const toast = (t, c = 'var(--chalk)') => flash(els.toast, t, c);
+
+/* ---------- jogo: fluxo ---------- */
+const pads = { carro: $('#padCarro'), onibus: $('#padOnibus'), aviao: $('#padAviao') };
+function showPanel(which) {
+  $('#modes').classList.toggle('off', which !== 'menu');
+  Object.entries(pads).forEach(([k, p]) => p.classList.toggle('on', which === k));
+  $('#result').classList.toggle('on', which === 'result');
+}
+function recKey(m) { return 'ironstage-rec-' + m; }
+function getRec(m) { try { return parseFloat(localStorage.getItem(recKey(m))) || null; } catch (e) { return null; } }
+function setRec(m, v) { try { localStorage.setItem(recKey(m), v); } catch (e) {} }
+function paintRecs() { $$('[data-rec]').forEach(el => { const r = getRec(el.dataset.rec); el.querySelector('b').textContent = r ? r.toFixed(1).replace('.', ',') + ' s' : '—'; }); }
+paintRecs();
+
+function start(mode) {
+  Object.assign(G, { mode, d: 0, v: 0, t: 0, phase: 0, side: null, stun: 0, marker: 0, mdir: 1, zoneC: .5, zoneW: .3, armed: true, holding: false, force: 0, stam: 1, red: 0 });
+  els.goal.textContent = MODES[mode].dist;
+  buildWorld(); render(); showPanel(mode);
+  if (mode === 'carro') nextSide(null);
+  if (mode === 'onibus') { placeZone(); $('#marker').style.left = '-3px'; }
+  if (mode === 'aviao') { $('#force').style.width = '0%'; $('#stam').style.width = '100%'; }
+  G.state = 'count'; document.body.classList.add('playing');
+  const steps = ['3', '2', '1', 'Já!']; let i = 0;
+  const step = () => {
+    flash(els.big, steps[i]);
+    if (++i < steps.length) setTimeout(step, 700);
+    else setTimeout(() => { if (G.state === 'count') { G.state = 'play'; G.last = performance.now(); } }, 250);
+  };
+  step();
+  els.live.textContent = `Prova do ${MODES[mode].name} começando.`;
+  document.getElementById('game').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+}
+function finish(win) {
+  G.state = 'result'; G.holding = false; document.body.classList.remove('playing');
+  const M = MODES[G.mode], t = G.t;
+  let title, text;
+  if (win) {
+    const medal = t <= M.medals[0] ? ['ouro', 'Ouro'] : t <= M.medals[1] ? ['prata', 'Prata'] : t <= M.medals[2] ? ['bronze', 'Bronze'] : ['none', 'Completou'];
+    const prev = getRec(G.mode), isRec = !prev || t < prev;
+    if (isRec) setRec(G.mode, t.toFixed(2));
+    title = `${t.toFixed(1).replace('.', ',')} s <span class="medal ${medal[0]}">${medal[1]}</span>`;
+    text = `Você puxou o ${M.name} por ${M.dist} m. ` + (isRec ? 'Novo recorde pessoal!' : `Seu recorde é ${prev.toFixed(1).replace('.', ',')} s.`) + ` Ouro abaixo de ${String(M.medals[0]).replace('.', ',')} s.`;
+    flash(els.big, 'Chegou!');
+    G.shareText = `Puxei o ${M.name} por ${M.dist} m em ${t.toFixed(1).replace('.', ',')} s no Desafio Iron Stage G55. Consegue bater?`;
+  } else {
+    title = 'Tempo esgotado';
+    text = `Você puxou o ${M.name} por ${G.d.toFixed(1).replace('.', ',')} de ${M.dist} m. Tente de novo!`;
+    flash(els.big, 'Tempo!');
+    G.shareText = `Puxei o ${M.name} por ${G.d.toFixed(1).replace('.', ',')} m no Desafio Iron Stage G55. Consegue ir mais longe?`;
+  }
+  $('#rTitle').innerHTML = title; $('#rText').textContent = text;
+  els.live.textContent = $('#rTitle').textContent + '. ' + text;
+  paintRecs(); showPanel('result'); setTimeout(() => $('#again').focus({ preventScroll: true }), 50);
+}
+$$('.mode').forEach(b => b.onclick = () => start(b.dataset.mode));
+$('#again').onclick = () => start(G.mode);
+$('#change').onclick = () => { G.state = 'menu'; showPanel('menu'); $('.mode[data-mode="' + G.mode + '"]').focus({ preventScroll: true }); };
+$('#shareRes').onclick = () => shareText(G.shareText || '', $('#shareRes'), 'Copiado');
+
+/* entradas por prova */
+function nextSide(s) { G.side = s; $('#kL').classList.toggle('next', s !== 'L'); $('#kR').classList.toggle('next', s !== 'R'); }
+function stepCar(s) {
+  if (G.state !== 'play' || G.mode !== 'carro' || G.stun > 0) return;
+  if (G.side === s) { G.v *= .75; G.stun = .2; toast('Tropeçou!', '#ff8b8b'); return; }
+  G.v += .42; nextSide(s); if (Math.random() < .4) puff();
+}
+function pullBus() {
+  if (G.state !== 'play' || G.mode !== 'onibus' || G.stun > 0) return;
+  if (!G.armed) return;
+  const off = Math.abs(G.marker - G.zoneC);
+  if (off <= G.zoneW / 2 + .02) {
+    const perfect = off < .05;
+    G.v += perfect ? 1.5 : 1.1; puff(); puff();
+    toast(perfect ? 'Perfeito!' : 'Boa!', perfect ? 'var(--gold)' : '#7be3a4');
+    G.zoneC = .2 + Math.random() * .6; G.zoneW = Math.max(.2, .3 - G.d * .004); G.armed = false;
+  } else { G.v *= .75; G.stun = .2; toast('Fora do ritmo', '#ff8b8b'); G.armed = false; }
+  placeZone();
+}
+function placeZone() { const z = $('#zone'); z.style.left = ((G.zoneC - G.zoneW / 2) * 100) + '%'; z.style.width = (G.zoneW * 100) + '%'; }
+
+function bindKey(btn, down, up) {
+  btn.addEventListener('pointerdown', e => { e.preventDefault(); btn.setPointerCapture && btn.setPointerCapture(e.pointerId); btn.classList.add('down'); down(); });
+  const end = () => { btn.classList.remove('down'); up && up(); };
+  btn.addEventListener('pointerup', end); btn.addEventListener('pointercancel', end); btn.addEventListener('lostpointercapture', end);
+  btn.addEventListener('contextmenu', e => e.preventDefault());
+  btn.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); if (!e.repeat) { btn.classList.add('down'); down(); } } });
+  btn.addEventListener('keyup', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); end(); } });
+}
+bindKey($('#kL'), () => stepCar('L'));
+bindKey($('#kR'), () => stepCar('R'));
+bindKey($('#kPull'), pullBus);
+bindKey($('#kHold'), () => { G.holding = true; }, () => { G.holding = false; });
+
+const gameActive = () => G.state === 'play' || G.state === 'count';
+addEventListener('keydown', e => {
+  if (!gameActive() || (e.target.closest && e.target.closest('input,textarea,select'))) return;
+  const k = e.key;
+  if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', ' ', 'Spacebar'].includes(k)) e.preventDefault();
+  if (e.repeat) return;
+  if (G.mode === 'carro') { if (k === 'ArrowLeft' || k === 'a' || k === 'A') stepCar('L'); if (k === 'ArrowRight' || k === 'd' || k === 'D') stepCar('R'); }
+  if (G.mode === 'onibus' && (k === ' ' || k === 'Enter' || k === 'ArrowUp')) pullBus();
+  if (G.mode === 'aviao' && (k === ' ' || k === 'ArrowUp')) { G.holding = true; $('#kHold').classList.add('down'); }
+});
+addEventListener('keyup', e => {
+  if (G.mode === 'aviao' && (e.key === ' ' || e.key === 'ArrowUp')) { G.holding = false; $('#kHold').classList.remove('down'); }
+});
+
+/* laço principal */
+function loop(now) {
+  const dt = Math.min(.05, (now - (G.last || now)) / 1000); G.last = now;
+  if (G.state === 'play') {
+    const M = MODES[G.mode];
+    G.t += dt; G.stun = Math.max(0, G.stun - dt);
+    if (G.mode === 'carro') {
+      G.v -= (.9 * G.v + .4) * dt;
+    } else if (G.mode === 'onibus') {
+      G.marker += G.mdir * dt * (.9 + G.d * .012);
+      if (G.marker > 1) { G.marker = 1; G.mdir = -1; } if (G.marker < 0) { G.marker = 0; G.mdir = 1; }
+      if (Math.abs(G.marker - G.zoneC) > G.zoneW / 2 + .02) G.armed = true;
+      $('#marker').style.left = `calc(${G.marker * 100}% - 3px)`;
+      G.v -= (.7 * G.v + .4) * dt;
+    } else {
+      const canHold = G.holding && G.stam > 0 && G.stun <= 0;
+      G.force = clamp(G.force + (canHold ? .7 : -1.2) * dt);
+      G.stam = clamp(G.stam + (canHold ? -.12 : .35) * dt);
+      if (G.force > .9) { G.red += dt; if (G.red > .6) { G.force = 0; G.v *= .4; G.stun = .7; G.red = 0; toast('A corda escorregou!', '#ff8b8b'); } } else G.red = 0;
+      const push = Math.max(0, G.force - .3);
+      G.v += (2.6 * push - (.6 * G.v + (G.v > 0 ? .15 : 0))) * dt;
+      if (push > 0 && Math.random() < dt * 3) puff();
+      const f = $('#force'); f.style.width = (G.force * 100) + '%'; f.classList.toggle('hot', G.force > .9);
+      $('#stam').style.width = (G.stam * 100) + '%';
+      if (G.stam <= 0 && G.holding) toast('Sem fôlego: solte!', '#5bc0ff');
+    }
+    G.v = Math.max(0, G.v);
+    G.d += G.v * dt;
+    G.phase += (G.v / 1.1) * dt;
+    if (G.d >= M.dist) { G.d = M.dist; finish(true); }
+    else if (G.t >= M.time) finish(false);
+  }
+  if (G.mode) render();
+  requestAnimationFrame(loop);
+}
+/* ---------- ilustrações das provas (mesmo personagem do jogo, parado) ---------- */
+function applyPose(root, p) {
+  const q = c => root.querySelector(c), rot = (el, a) => el && el.setAttribute('transform', `rotate(${a.toFixed(1)})`);
+  rot(q('.thA'), lerpKeys(TH, p)); rot(q('.shA'), lerpKeys(SH, p)); rot(q('.thB'), lerpKeys(TH, p + .5)); rot(q('.shB'), lerpKeys(SH, p + .5));
+  const c = Math.cos(2 * Math.PI * p);
+  rot(q('.arB'), 52.5 - 42.5 * c); rot(q('.faB'), 52.5 + 22.5 * c); rot(q('.arA'), 52.5 + 42.5 * c); rot(q('.faA'), 52.5 - 22.5 * c);
+}
+function illus(id, vehKey, sunset) {
+  const svg = document.getElementById(id); if (!svg) return;
+  const hh = VEH[vehKey].hitch, bx = ATH_X + 10.3 * 1.15, by = 302 - 20.4 * 1.15;
+  let dash = ''; for (let x = 0; x < 1300; x += 120) dash += `<rect x="${x}" y="510" width="60" height="8" rx="4" fill="${sunset ? '#f2b632' : '#efebe3'}" opacity="${sunset ? .7 : .3}"/>`;
+  const bg = sunset
+    ? `<defs><linearGradient id="scDusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e2a40"/><stop offset=".65" stop-color="#b8603a"/><stop offset="1" stop-color="#f2a65a"/></linearGradient></defs>
+       <rect width="1300" height="600" fill="url(#scDusk)"/><circle cx="960" cy="330" r="120" fill="#ffd27a" opacity=".9"/>
+       <g class="o" stroke-width="4" fill="#efe3d6" opacity=".85"><path d="M380 150a40 40 0 0 1 70-20a50 50 0 0 1 90 10a35 35 0 0 1 20 60H380a30 30 0 0 1 0-50z"/><path d="M820 110a30 30 0 0 1 55-15a40 40 0 0 1 70 8a28 28 0 0 1 15 47H820a24 24 0 0 1 0-40z"/></g>
+       <path d="M0 440Q200 400 400 425T800 415T1300 430V470H0Z" fill="#3a2a2a"/><rect y="470" width="1300" height="130" fill="#3b3f45"/>`
+    : `<rect width="1300" height="600" fill="url(#gWall)"/><path d="M0 40H1300M0 64H1300" stroke="#3a4048" stroke-width="4"/>
+       <polygon points="280,64 320,64 470,470 130,470" fill="url(#gBeam)"/><polygon points="880,64 920,64 1070,470 730,470" fill="url(#gBeam)"/>
+       ${$('#gCrowd').innerHTML}${$('#gBoards').innerHTML}<rect y="470" width="1300" height="130" fill="url(#gFloor)"/>`;
+  svg.innerHTML = bg + `<path d="M0 470H1300" stroke="#1a130d" stroke-width="5"/>${dash}
+    <ellipse cx="330" cy="474" rx="110" ry="10" fill="#000" opacity=".35"/>${VEH[vehKey].svg}
+    <path d="M${bx} ${by}L${hh[0]} ${hh[1]}" stroke="#1a130d" stroke-width="12" stroke-linecap="round"/><path d="M${bx} ${by}L${hh[0]} ${hh[1]}" stroke="#d6ae6d" stroke-width="7" stroke-linecap="round"/><path d="M${bx} ${by}L${hh[0]} ${hh[1]}" stroke="#8f6f3f" stroke-width="7" stroke-dasharray="4 7"/>
+    <g transform="translate(${ATH_X} 302) scale(1.15)">${RIG}</g>
+    <g class="o" stroke-width="2.5" fill="#efebe3" opacity=".8"><circle cx="400" cy="462" r="12"/><circle cx="426" cy="454" r="8"/><circle cx="378" cy="466" r="7"/></g>`;
+  applyPose(svg, .32);
+}
+illus('scBus', 'onibus', false);
+illus('scPlane', 'aviao', true);
+(() => {
+  const g = document.getElementById('atCrowd'); if (!g) return;
+  const shirts = ['#c8301e', '#2e6fd8', '#f2b632', '#efebe3', '#2b2f35', '#3aa76d', '#ff5a1f'], skins = ['#f1c27d', '#d99a6c', '#a8693f', '#7a4a2a', '#e8b48a'];
+  let s = ''; let k = 3;
+  for (let x = -10; x < 860; x += 58) {
+    k = (k * 7 + 3) % 11; const c = shirts[k % shirts.length], sk = skins[(k + 2) % skins.length], up = k % 3 !== 0, y = 528 + (k % 3) * 6;
+    if (up) s += `<path d="M${x - 14} ${y - 60}L${x - 28} ${y - 104}M${x + 14} ${y - 60}L${x + 28} ${y - 104}" stroke="#1a130d" stroke-width="15" stroke-linecap="round"/><path d="M${x - 14} ${y - 60}L${x - 28} ${y - 104}M${x + 14} ${y - 60}L${x + 28} ${y - 104}" stroke="${sk}" stroke-width="10" stroke-linecap="round"/>`;
+    s += `<path class="o" fill="${c}" d="M${x - 26} ${y}V${y - 46}Q${x - 26} ${y - 66} ${x} ${y - 66}Q${x + 26} ${y - 66} ${x + 26} ${y - 46}V${y}Z"/><circle class="o" cx="${x}" cy="${y - 84}" r="20" fill="${sk}"/><path d="M${x - 8} ${y - 76}Q${x} ${y - 68} ${x + 8} ${y - 76}Z" fill="#1a130d"/>`;
+  }
+  g.innerHTML = s;
+})();G.mode = 'onibus'; buildWorld(); G.mode = null; els.veh.innerHTML = VEH.onibus.svg; els.wheels = [...els.veh.querySelectorAll('.gw')];
+G.mode = 'onibus'; render(); G.mode = null; G.state = 'menu'; showPanel('menu');
+requestAnimationFrame(loop);
+document.addEventListener('visibilitychange', () => { if (document.hidden) G.holding = false; });
+})();
+</script>
+</body>
+</html>
