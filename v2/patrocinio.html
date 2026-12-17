@@ -25,7 +25,8 @@ header{position:sticky;top:0;z-index:10;background:#121418eb;backdrop-filter:blu
 .brand b{color:var(--gold)}
 .back{font-weight:600;color:#d8d4cc;text-decoration:none}
 .back:hover{color:var(--gold)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:8px;font:700 16px/1 var(--body);text-decoration:none;border:2px solid var(--gold);background:var(--gold);color:var(--iron);cursor:pointer;transition:background .2s,border-color .2s}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:3px;font:700 16px/1 var(--body);text-decoration:none;border:2px solid var(--gold);background:var(--gold);color:var(--iron);cursor:pointer;transition:background .2s,border-color .2s}
+.btn:active{transform:scale(.98)}
 .btn:hover{background:var(--gold-hi);border-color:var(--gold-hi)}
 .btn.line{background:transparent;color:var(--chalk);border-color:#ffffff55}
 .btn.line:hover{border-color:var(--chalk);background:#ffffff0d}
@@ -35,17 +36,17 @@ h1{font:900 clamp(52px,8vw,110px)/.88 var(--display);text-transform:uppercase}
 h2{font:900 clamp(40px,5.5vw,72px)/.9 var(--display);text-transform:uppercase}
 h3{font:800 30px/1 var(--display);text-transform:uppercase}
 .intro{max-width:56ch;color:#cfcac1;margin-top:18px;font-size:clamp(17px,1.4vw,19px)}
-.banner{margin-top:40px;border-radius:14px;overflow:hidden;border:1px solid #f2b63244}
+.banner{margin-top:40px;border-radius:3px;overflow:hidden;border:1px solid #f2b63244}
 .master{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin-top:20px;color:var(--mute)}
 .master strong{font:900 28px/1 var(--display);color:var(--chalk);text-transform:uppercase}
 .tiers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:44px}
-.tier{display:flex;flex-direction:column;background:var(--steel);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:12px;padding:24px}
+.tier{display:flex;flex-direction:column;background:var(--steel);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:3px;padding:24px}
 .tier .price{font:900 clamp(40px,3.6vw,52px)/1 var(--display);color:var(--c);margin:12px 0 18px}
 .tier ul{list-style:none;padding:0;margin:0 0 24px;flex:1}
 .tier li{padding:9px 0 9px 26px;border-bottom:1px solid var(--line);position:relative;font-size:15px}
 .tier li::before{content:"";position:absolute;left:3px;top:17px;width:11px;height:6px;border-left:2.5px solid var(--c);border-bottom:2.5px solid var(--c);rotate:-45deg}
 .tier .btn{width:100%}
-.scroll{overflow:auto;margin-top:40px;border:1px solid var(--line);border-radius:12px}
+.scroll{overflow:auto;margin-top:40px;border:1px solid var(--line);border-radius:3px}
 table{border-collapse:collapse;width:100%;min-width:600px;font-size:15px}
 th,td{padding:14px 16px;border-bottom:1px solid var(--line);text-align:center}
 th:first-child,td:first-child{text-align:left}
@@ -59,7 +60,7 @@ form{display:grid;grid-template-columns:1fr 1fr;gap:18px 16px}
 .f.full{grid-column:1/-1}
 label{font-weight:600;font-size:15px}
 label .opt{font-weight:400;color:var(--mute)}
-input,select,textarea{font:inherit;color:var(--chalk);background:var(--iron);border:1px solid #ffffff33;border-radius:8px;padding:12px 14px;min-height:50px;width:100%}
+input,select,textarea{font:inherit;color:var(--chalk);background:var(--iron);border:1px solid #ffffff33;border-radius:3px;padding:12px 14px;min-height:50px;width:100%}
 textarea{min-height:130px;resize:vertical}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px #f2b63240}
 .f[data-error] input,.f[data-error] select,.f[data-error] textarea{border-color:var(--bad)}
@@ -67,7 +68,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold);bo
 .check{grid-column:1/-1;display:flex;gap:10px;align-items:flex-start;font-size:15px;color:#d6d2ca}
 .check input{width:20px;height:20px;min-height:0;margin-top:3px;accent-color:var(--gold)}
 .actions{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.status{grid-column:1/-1;border-radius:10px;padding:16px 18px;display:none}
+.status{grid-column:1/-1;border-radius:3px;padding:16px 18px;display:none}
 .status.on{display:block}
 .status.ok{background:#3fbf7422;border:1px solid #3fbf7466}
 .status.warn{background:#f2b63218;border:1px solid #f2b63266}
