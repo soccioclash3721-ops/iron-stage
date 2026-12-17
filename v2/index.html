@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#121418">
-<title>IRON STAGE G55 | O peso da história</title>
+<title>IRON STAGE G55 | Strongman ao vivo na Garagem 55</title>
 <meta name="description" content="Strongman ao vivo na Garagem 55, Mooca. Sábado, 27 de fevereiro de 2027, a partir das 10h. Entrada franca. Jogue o Desafio Iron Stage.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -37,7 +37,7 @@ header.solid{background:#121418eb;backdrop-filter:blur(12px);border-bottom:1px s
 .nav{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:14px var(--pad)}
 .brand{font:900 26px/1 var(--display);text-decoration:none;white-space:nowrap}
 .brand b{color:var(--gold)}
-.nav nav{display:flex;gap:26px;font-size:15px;font-weight:600}
+.nav nav{display:flex;gap:26px;font-size:16px;font-weight:600}
 .nav nav a{text-decoration:none;color:#d8d4cc;transition:color .2s}
 .nav nav a:hover,.nav nav a.active{color:var(--gold)}
 .menu{display:none;background:none;border:1px solid #ffffff40;padding:8px 14px;border-radius:6px}
@@ -61,14 +61,13 @@ h3{font:800 clamp(24px,2.2vw,30px)/1.05 var(--display);text-transform:uppercase}
 
 /* hero */
 .hero-stage{position:relative;isolation:isolate;overflow:hidden;padding:clamp(96px,10vw,130px) var(--pad) clamp(40px,5vw,70px)}
-.hero-stage .glow{position:absolute;inset:-10%;z-index:-2;background:url(banner.webp) center/cover;filter:blur(40px) saturate(1.3);opacity:.45;transform:scale(1.1)}
+.hero-stage .glow{position:absolute;inset:-10%;z-index:-2;background:url(banner.webp) center/cover;filter:blur(40px) saturate(1.1);opacity:.3;transform:scale(1.1)}
 .hero-stage::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 70% 60% at 50% 45%,transparent 0,#121418cc 70%),linear-gradient(transparent 55%,var(--iron))}
 .hero-banner{position:relative;margin:0 auto;max-width:1500px;border-radius:clamp(10px,1.4vw,20px);overflow:hidden;
-  box-shadow:0 0 0 1px #f2b63280,0 0 60px #f2b63240,0 40px 100px #000d}
+  box-shadow:0 30px 80px #000c}
 .hero-banner img{width:100%;height:auto}
 .hero-banner{animation:rise 1s cubic-bezier(.2,.7,.2,1) both}
 @keyframes rise{from{opacity:0;transform:translateY(28px) scale(.97)}to{opacity:1;transform:none}}
-.hero-banner .tag{position:absolute;left:clamp(10px,1.5vw,22px);top:clamp(10px,1.5vw,22px);background:var(--chalk);color:var(--iron);font:900 clamp(13px,1.4vw,20px)/1 var(--display);text-transform:uppercase;padding:7px 12px;border-radius:6px;box-shadow:0 6px 20px #0008}
 .hero{padding:clamp(30px,4vw,50px) var(--pad) 0;max-width:1440px;margin:auto}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:end}
 .date{font-weight:600;color:var(--gold-hi);margin-bottom:14px}
@@ -84,12 +83,14 @@ h1 span{color:var(--gold)}
 .count b{font:800 30px/1 var(--display);color:var(--chalk);font-variant-numeric:tabular-nums}
 
 /* evento */
-.provas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:50px}
-.prova{background:var(--steel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.prova figure{margin:0;aspect-ratio:16/10;background:#0d0f12;border-bottom:3px solid var(--gold)}
+.provas{display:grid;gap:clamp(48px,7vw,110px);margin-top:clamp(50px,6vw,80px)}
+.prova{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,4.5vw,72px);align-items:center}
+.prova:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}
+.prova:nth-child(even) figure{order:2}
+.prova figure{margin:0;aspect-ratio:16/10;background:#0d0f12;border-radius:16px;overflow:hidden;box-shadow:0 24px 60px #0008}
 .prova figure svg{width:100%;height:100%}
-.prova .txt{padding:22px 24px 26px}
-.prova p{color:var(--mute);margin-top:8px}
+.prova h3{font-size:clamp(36px,4vw,60px);line-height:.95}
+.prova p{color:#cfcac1;margin-top:14px;font-size:clamp(17px,1.4vw,19px);max-width:38ch}
 
 /* ---------- jogo ---------- */
 .game{margin-top:44px;border-radius:16px;overflow:hidden;border:1px solid #ffffff22;background:#0d0f12;box-shadow:0 30px 80px #0009;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
@@ -208,7 +209,9 @@ h1 span{color:var(--gold)}
 .wa{background:#25d366;border-color:#25d366;color:#0b2a17}
 .wa:hover{background:#4be083;border-color:#4be083}
 /* contato */
-.contato{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,6vw,100px)}
+.contato{max-width:1440px}
+.contato .intro{max-width:46ch}
+.faqsec{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(30px,6vw,100px);align-items:start}
 .contato .row{margin-top:30px}
 details{border-bottom:1px solid var(--line);padding:20px 0}
 details summary{cursor:pointer;font-weight:600;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:20px}
@@ -232,7 +235,7 @@ dialog p{color:var(--mute);margin:12px 0 22px}
 @keyframes toast{0%{opacity:0;transform:translateY(10px)}20%{opacity:1;transform:none}75%{opacity:1}100%{opacity:0;transform:translateY(-14px)}}
 
 @media (max-width:1000px){
-  .hero-grid,.prog,.contato,.rack{grid-template-columns:1fr}
+  .hero-grid,.prog,.faqsec,.rack{grid-template-columns:1fr}
   .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
   .facts div:nth-child(3){padding-left:0;border-left:0}
   .facts div:nth-child(n+3){border-top:1px solid var(--line)}
@@ -245,7 +248,9 @@ dialog p{color:var(--mute);margin:12px 0 22px}
 }
 @media (max-width:760px){
   .welcome{grid-template-columns:1fr}
-  .provas,.modes{grid-template-columns:1fr}
+  .modes{grid-template-columns:1fr}
+  .prova,.prova:nth-child(even){grid-template-columns:1fr;gap:20px}
+  .prova:nth-child(even) figure{order:0}
   .mode{padding:14px 16px}
   .mode h3{font-size:26px}
   .pad{flex-wrap:wrap}
@@ -297,17 +302,16 @@ dialog p{color:var(--mute);margin:12px 0 22px}
   <div class="glow" aria-hidden="true"></div>
   <figure class="hero-banner">
     <img src="banner.webp" width="1536" height="512" fetchpriority="high" alt="Iron Stage G55 Strongman, com Garagem 55 Mooca e Growth Supplements como patrocinadora master">
-    <span class="tag">Entrada franca</span>
   </figure>
 </div>
 <section class="hero">
   <div class="hero-grid">
     <div>
       <p class="date">Sábado, 27 de fevereiro de 2027, a partir das 10h</p>
-      <h1>O peso da <span>história.</span></h1>
+      <h1>Strongman ao vivo na <span>Garagem 55</span></h1>
     </div>
     <div>
-      <p class="lede">Strongman ao vivo na Garagem 55, na Mooca: atletas puxam um ônibus e um avião na arena, com um museu de carros lendários em volta. A entrada é franca. Traga a família e os amigos.</p>
+      <p class="lede">Atletas puxam um ônibus e um avião na arena, na Mooca, com um museu de carros em volta. A entrada é franca: traga a família e os amigos.</p>
       <div class="row">
         <a class="btn" href="#programacao">Ver a programação</a>
         <a class="btn line" href="#desafio">Jogar o Desafio Iron Stage</a>
@@ -325,16 +329,16 @@ dialog p{color:var(--mute);margin:12px 0 22px}
 
 <!-- EVENTO -->
 <section class="wrap" id="evento">
-  <h2>Força sem limites</h2>
-  <p class="intro">Uma experiência que junta esporte, cultura automotiva e a família inteira, num sábado na Garagem 55.</p>
+  <h2>As provas</h2>
+  <p class="intro">Strongman é o esporte de força com objetos do dia a dia: puxar veículos, erguer pedras, carregar peso. O público assiste de perto, na beira da arena.</p>
   <div class="provas">
     <article class="prova">
       <figure><svg id="scBus" viewBox="150 30 960 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ilustração: atleta musculoso puxa o ônibus do Iron Stage por uma corda na arena"></svg></figure>
-      <div class="txt"><h3>Ônibus em movimento</h3><p>Um atleta, uma corda e um ônibus inteiro para arrastar pela arena.</p></div>
+      <div class="txt"><h3>Puxada de ônibus</h3><p>Um atleta, uma corda e um ônibus inteiro para arrastar pela arena.</p></div>
     </article>
     <article class="prova">
       <figure><svg id="scPlane" viewBox="150 30 960 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ilustração: atleta musculoso puxa um avião por uma corda ao pôr do sol"></svg></figure>
-      <div class="txt"><h3>Avião na arena</h3><p>Um avião de verdade no meio do evento, levando as marcas parceiras para todas as fotos do dia.</p></div>
+      <div class="txt"><h3>Puxada de avião</h3><p>Um avião de verdade no meio do evento, puxado na corda pelos atletas.</p></div>
     </article>
     <article class="prova">
       <figure><svg id="scAtlas" viewBox="0 0 832 520" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ilustração: atleta ergue uma pedra de atlas acima da cabeça diante da torcida">
@@ -382,7 +386,7 @@ dialog p{color:var(--mute);margin:12px 0 22px}
         </g>
         <g id="atCrowd"></g>
       </svg></figure>
-      <div class="txt"><h3>Encontro de gigantes</h3><p>Atletas, fãs e marcas no mesmo lugar, numa tarde inteira de força e conexão.</p></div>
+      <div class="txt"><h3>Atletas e público juntos</h3><p>Os atletas competem a poucos metros da torcida, e você acompanha cada prova do começo ao fim.</p></div>
     </article>
   </div>
 </section>
@@ -390,7 +394,7 @@ dialog p{color:var(--mute);margin:12px 0 22px}
 <!-- DESAFIO -->
 <div class="band">
 <section class="wrap" id="desafio">
-  <h2>Desafio Iron Stage</h2>
+  <h2>Jogue o Desafio Iron Stage</h2>
   <p class="intro">Escolha uma prova e puxe até a linha de chegada antes do tempo acabar. Cada prova tem um controle diferente. Funciona no celular e no computador.</p>
 
   <div class="game" id="game">
@@ -496,7 +500,7 @@ dialog p{color:var(--mute);margin:12px 0 22px}
 <section class="wrap" id="programacao">
 <div class="prog">
   <div>
-    <h2>Um sábado épico</h2>
+    <h2>Programação</h2>
     <p class="intro">27 de fevereiro de 2027, a partir das 10h, na Garagem 55. Não precisa de ingresso: é só chegar.</p>
     <div class="row">
       <a class="btn" href="iron-stage-g55.ics" download>Adicionar ao calendário</a>
@@ -524,7 +528,7 @@ dialog p{color:var(--mute);margin:12px 0 22px}
 <!-- GARAGEM -->
 <div class="band">
 <section class="wrap garagem" id="garagem">
-  <h2>Não é só uma arena</h2>
+  <h2>O que mais tem na Garagem 55</h2>
   <p class="intro">Entre uma prova e outra, a Garagem 55 inteira fica aberta para você aproveitar o dia. Atividades e consumo têm cobrança própria.</p>
   <div class="exp">
     <article><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 27l4-10c1-2 2-3 4-3h14c2 0 3 1 4 3l4 10v5H5z"/><path d="M9 32v3M31 32v3M5 23h30"/><circle cx="12" cy="27" r="1.6"/><circle cx="28" cy="27" r="1.6"/></svg><h3>Museu automotivo</h3><p>Carros e motos icônicos.</p></article>
@@ -576,6 +580,18 @@ dialog p{color:var(--mute);margin:12px 0 22px}
   <div class="row"><a class="btn" href="patrocinio.html" target="_blank" rel="noopener">Ver valores e falar com a produção</a></div>
 </section>
 
+<!-- PERGUNTAS -->
+<section class="wrap faqsec" id="perguntas">
+  <h2>Perguntas frequentes</h2>
+  <div class="faq">
+    <details><summary>Preciso comprar ingresso?</summary><p>Não. A entrada do evento é franca.</p></details>
+    <details><summary>Qual é a programação?</summary><p>Os horários previstos estão na seção <a href="#programacao">Programação</a>. A agenda final ainda será confirmada pela organização.</p></details>
+    <details><summary>As atividades da Garagem 55 são gratuitas?</summary><p>Não necessariamente. Atividades e consumo da Garagem 55 podem ter cobrança própria.</p></details>
+    <details><summary>Como patrocinar?</summary><p>Veja os benefícios das quatro cotas na seção de patrocínio. Valores, proposta em PDF e formulário de contato ficam na <a href="patrocinio.html" target="_blank" rel="noopener">página de patrocínio</a>.</p></details>
+  </div>
+</section>
+
+
 <!-- CONTATO -->
 <div class="band invite">
 <section class="wrap contato" id="contato">
@@ -587,13 +603,6 @@ dialog p{color:var(--mute);margin:12px 0 22px}
       <a class="btn wa" id="wa" href="https://wa.me/?text=Bora%20no%20Iron%20Stage%20G55%3F%20Strongman%20ao%20vivo%20na%20Garagem%2055%2C%20Mooca.%20S%C3%A1bado%2C%2027%2F02%2F2027%2C%20a%20partir%20das%2010h.%20Entrada%20franca.%20https%3A%2F%2Fsoccioclash3721-ops.github.io%2Firon-stage%2Fv2%2F" target="_blank" rel="noopener">Convidar pelo WhatsApp</a>
     </div>
     <p class="note"><a href="patrocinio.html?cota=Contato%20geral#contato" target="_blank" rel="noopener">Falar com a produção</a></p>
-  </div>
-  <div class="faq">
-    <h3>Perguntas frequentes</h3>
-    <details><summary>Preciso comprar ingresso?</summary><p>Não. A entrada do evento é franca.</p></details>
-    <details><summary>Qual é a programação?</summary><p>A agenda detalhada ainda será confirmada pela organização.</p></details>
-    <details><summary>As atividades da Garagem 55 são gratuitas?</summary><p>Não necessariamente. Atividades e consumo da Garagem 55 podem ter cobrança própria.</p></details>
-    <details><summary>Como patrocinar?</summary><p>Veja os benefícios das quatro cotas na seção de patrocínio. Valores, proposta em PDF e formulário de contato ficam na <a href="patrocinio.html" target="_blank" rel="noopener">página de patrocínio</a>.</p></details>
   </div>
 </section>
 </div>
