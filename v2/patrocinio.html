@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#121418">
+<meta name="robots" content="noindex">
+<title>Patrocínio | IRON STAGE G55</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--iron:#121418;--steel:#1a1d22;--steel2:#252a31;--line:#ffffff1c;--chalk:#efebe3;--mute:#a3a9b1;--gold:#f2b632;--gold-hi:#ffd97a;--bad:#ff8b8b;--ok:#7be3a4;
+  --display:"Big Shoulders Display",Impact,"Arial Narrow",sans-serif;--body:"Instrument Sans",system-ui,sans-serif;--pad:clamp(20px,5vw,72px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--iron);color:var(--chalk);font:17px/1.6 var(--body)}
+a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3,p{margin:0}
+:focus-visible{outline:3px solid var(--gold-hi);outline-offset:3px}
+header{position:sticky;top:0;z-index:10;background:#121418eb;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:14px var(--pad)}
+.brand{font:900 26px/1 var(--display);text-decoration:none;white-space:nowrap}
+.brand b{color:var(--gold)}
+.back{font-weight:600;color:#d8d4cc;text-decoration:none}
+.back:hover{color:var(--gold)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:8px;font:700 16px/1 var(--body);text-decoration:none;border:2px solid var(--gold);background:var(--gold);color:var(--iron);cursor:pointer;transition:background .2s,border-color .2s}
+.btn:hover{background:var(--gold-hi);border-color:var(--gold-hi)}
+.btn.line{background:transparent;color:var(--chalk);border-color:#ffffff55}
+.btn.line:hover{border-color:var(--chalk);background:#ffffff0d}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.wrap{max-width:1300px;margin:auto;padding:clamp(60px,8vw,110px) var(--pad)}
+h1{font:900 clamp(52px,8vw,110px)/.88 var(--display);text-transform:uppercase}
+h2{font:900 clamp(40px,5.5vw,72px)/.9 var(--display);text-transform:uppercase}
+h3{font:800 30px/1 var(--display);text-transform:uppercase}
+.intro{max-width:56ch;color:#cfcac1;margin-top:18px;font-size:clamp(17px,1.4vw,19px)}
+.banner{margin-top:40px;border-radius:14px;overflow:hidden;border:1px solid #f2b63244}
+.master{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin-top:20px;color:var(--mute)}
+.master strong{font:900 28px/1 var(--display);color:var(--chalk);text-transform:uppercase}
+.tiers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:44px}
+.tier{display:flex;flex-direction:column;background:var(--steel);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:12px;padding:24px}
+.tier .price{font:900 clamp(40px,3.6vw,52px)/1 var(--display);color:var(--c);margin:12px 0 18px}
+.tier ul{list-style:none;padding:0;margin:0 0 24px;flex:1}
+.tier li{padding:9px 0 9px 26px;border-bottom:1px solid var(--line);position:relative;font-size:15px}
+.tier li::before{content:"";position:absolute;left:3px;top:17px;width:11px;height:6px;border-left:2.5px solid var(--c);border-bottom:2.5px solid var(--c);rotate:-45deg}
+.tier .btn{width:100%}
+.scroll{overflow:auto;margin-top:40px;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;min-width:600px;font-size:15px}
+th,td{padding:14px 16px;border-bottom:1px solid var(--line);text-align:center}
+th:first-child,td:first-child{text-align:left}
+tbody tr:last-child td{border-bottom:0}
+td:not(:first-child){color:var(--gold)}
+thead th{background:var(--steel2)}
+.band{background:var(--steel)}
+.contact{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(30px,6vw,90px);align-items:start}
+form{display:grid;grid-template-columns:1fr 1fr;gap:18px 16px}
+.f{display:flex;flex-direction:column;gap:6px}
+.f.full{grid-column:1/-1}
+label{font-weight:600;font-size:15px}
+label .opt{font-weight:400;color:var(--mute)}
+input,select,textarea{font:inherit;color:var(--chalk);background:var(--iron);border:1px solid #ffffff33;border-radius:8px;padding:12px 14px;min-height:50px;width:100%}
+textarea{min-height:130px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px #f2b63240}
+.f[data-error] input,.f[data-error] select,.f[data-error] textarea{border-color:var(--bad)}
+.err{font-size:14px;color:var(--bad);min-height:0}
+.check{grid-column:1/-1;display:flex;gap:10px;align-items:flex-start;font-size:15px;color:#d6d2ca}
+.check input{width:20px;height:20px;min-height:0;margin-top:3px;accent-color:var(--gold)}
+.actions{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.status{grid-column:1/-1;border-radius:10px;padding:16px 18px;display:none}
+.status.on{display:block}
+.status.ok{background:#3fbf7422;border:1px solid #3fbf7466}
+.status.warn{background:#f2b63218;border:1px solid #f2b63266}
+.status.fail{background:#e5484d22;border:1px solid #e5484d66}
+.status p{color:#d6d2ca;margin-top:4px}
+.aside p{color:var(--mute);margin-top:14px}
+.aside .row{margin-top:26px}
+footer{padding:36px var(--pad) 50px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media(max-width:1000px){.tiers{grid-template-columns:repeat(2,minmax(0,1fr))}.contact{grid-template-columns:1fr}}
+@media(max-width:600px){.tiers,form{grid-template-columns:1fr}.back span{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="nav">
+    <a class="brand" href="index.html">IRON STAGE <b>G55</b></a>
+    <a class="back" href="index.html">← <span>Voltar para o site do evento</span></a>
+  </div>
+</header>
+
+<main>
+  <section class="wrap">
+    <h1>Patrocínio</h1>
+    <p class="intro">Conecte sua marca ao universo Strongman no Iron Stage G55, no dia 27 de fevereiro de 2027, na Garagem 55, Mooca. São quatro cotas, do backdrop oficial às marcas no avião e no ônibus.</p>
+    <div class="banner"><img src="banner.webp" width="1536" height="512" alt="Backdrop oficial do Iron Stage G55"></div>
+    <p class="master"><strong>Growth Supplements</strong> Patrocinadora master, com divulgação do evento no canal Growth TV.</p>
+
+    <div class="tiers">
+      <article class="tier" style="--c:#f5d58c">
+        <h3>Diamond Plus</h3><div class="price">R$ 15.000</div>
+        <ul><li>Backdrop oficial e locução</li><li>Adesivos no avião e no ônibus</li><li>Menções nos vídeos de patrocinadores</li></ul>
+        <a class="btn" href="#contato" data-cota="Diamond Plus">Quero esta cota</a>
+      </article>
+      <article class="tier" style="--c:#d9af48">
+        <h3>Ouro</h3><div class="price">R$ 10.000</div>
+        <ul><li>Backdrop oficial e locução</li><li>Adesivo no ônibus</li></ul>
+        <a class="btn" href="#contato" data-cota="Ouro">Quero esta cota</a>
+      </article>
+      <article class="tier" style="--c:#c6ccd4">
+        <h3>Prata</h3><div class="price">R$ 5.000</div>
+        <ul><li>Backdrop oficial e locução</li><li>Adesivo no ônibus</li></ul>
+        <a class="btn" href="#contato" data-cota="Prata">Quero esta cota</a>
+      </article>
+      <article class="tier" style="--c:#d59a72">
+        <h3>Bronze</h3><div class="price">R$ 2.500</div>
+        <ul><li>Backdrop oficial e locução</li></ul>
+        <a class="btn" href="#contato" data-cota="Bronze">Quero esta cota</a>
+      </article>
+    </div>
+
+    <div class="scroll">
+      <table>
+        <caption style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Comparação dos benefícios das cotas</caption>
+        <thead><tr><th>Benefício</th><th>Diamond Plus</th><th>Ouro</th><th>Prata</th><th>Bronze</th></tr></thead>
+        <tbody>
+          <tr><td>Backdrop oficial</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+          <tr><td>Locução</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+          <tr><td>Adesivo no ônibus</td><td>✓</td><td>✓</td><td>✓</td><td>—</td></tr>
+          <tr><td>Adesivo no avião</td><td>✓</td><td>—</td><td>—</td><td>—</td></tr>
+          <tr><td>Vídeos de patrocinadores</td><td>✓</td><td>—</td><td>—</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="row" style="margin-top:28px"><a class="btn line" href="Iron_Stage_G55_Cotas.pdf" download>Baixar a proposta completa (PDF)</a></div>
+  </section>
+
+  <div class="band">
+  <section class="wrap contact" id="contato">
+    <div class="aside">
+      <h2>Fale com a produção</h2>
+      <p>Conte um pouco sobre a sua marca e a cota que interessa. A produção do Iron Stage G55 responde pelo e-mail ou telefone que você deixar.</p>
+      <p>Os campos marcados como opcionais podem ficar em branco.</p>
+    </div>
+    <form id="form" novalidate>
+      <div class="f"><label for="nome">Nome</label><input id="nome" name="nome" autocomplete="name" required><span class="err" id="nome-err"></span></div>
+      <div class="f"><label for="empresa">Empresa ou marca</label><input id="empresa" name="empresa" autocomplete="organization" required><span class="err" id="empresa-err"></span></div>
+      <div class="f"><label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="email" required><span class="err" id="email-err"></span></div>
+      <div class="f"><label for="tel">Telefone ou WhatsApp <span class="opt">(opcional)</span></label><input id="tel" name="telefone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(11) 90000-0000"><span class="err" id="tel-err"></span></div>
+      <div class="f full"><label for="cota">Cota de interesse</label>
+        <select id="cota" name="cota" required>
+          <option value="">Escolha uma opção</option>
+          <option>Diamond Plus</option><option>Ouro</option><option>Prata</option><option>Bronze</option>
+          <option>Ainda não sei</option><option>Contato geral</option>
+        </select><span class="err" id="cota-err"></span></div>
+      <div class="f full"><label for="msg">Mensagem <span class="opt">(opcional)</span></label><textarea id="msg" name="mensagem" placeholder="Conte o que sua marca gostaria de ativar no evento."></textarea></div>
+      <label class="check"><input type="checkbox" id="ok" name="autorizo" required> Autorizo a produção do Iron Stage G55 a entrar em contato comigo sobre patrocínio.</label>
+      <span class="err" id="ok-err" style="grid-column:1/-1;margin-top:-10px"></span>
+      <div class="actions"><button class="btn" type="submit" id="send">Enviar mensagem</button></div>
+      <div class="status" id="status" role="status" aria-live="polite"></div>
+    </form>
+  </section>
+  </div>
+</main>
+
+<footer><strong>IRON STAGE G55</strong>, uma realização GZ Iron e Garagem 55. <a href="index.html">Voltar para o site do evento</a>.</footer>
+
+<script>
+(() => {
+/* Para receber as mensagens, cole aqui o endereço do serviço de formulários (ex.: Formspree, Getform)
+   ou o e-mail da produção em FORM_EMAIL. Sem nenhum dos dois, o formulário avisa que o envio não está ligado. */
+const FORM_ENDPOINT = '';
+const FORM_EMAIL = '';
+
+const $ = s => document.querySelector(s);
+const form = $('#form'), status = $('#status'), cota = $('#cota');
+
+const pre = new URLSearchParams(location.search).get('cota');
+if (pre && [...cota.options].some(o => o.value === pre || o.text === pre)) cota.value = pre;
+document.querySelectorAll('[data-cota]').forEach(a => a.addEventListener('click', () => { cota.value = a.dataset.cota; setTimeout(() => $('#nome').focus({ preventScroll: true }), 400); }));
+
+const rules = {
+  nome: v => v.trim().length >= 2 || 'Escreva seu nome.',
+  empresa: v => v.trim().length >= 2 || 'Escreva o nome da empresa ou marca.',
+  email: v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) || 'Escreva um e-mail válido, como nome@empresa.com.br.',
+  tel: v => !v.trim() || v.replace(/\D/g, '').length >= 10 || 'Use DDD e número, como (11) 90000-0000.',
+  cota: v => !!v || 'Escolha uma cota ou "Ainda não sei".',
+  ok: (v, el) => el.checked || 'Marque a autorização para a produção poder responder.'
+};
+function check(id) {
+  const el = $('#' + id), r = rules[id](el.value, el), wrap = el.closest('.f');
+  const msg = r === true ? '' : r;
+  $('#' + id + '-err').textContent = msg;
+  el.setAttribute('aria-invalid', !!msg);
+  if (msg) el.setAttribute('aria-describedby', id + '-err'); else el.removeAttribute('aria-describedby');
+  if (wrap) wrap.toggleAttribute('data-error', !!msg);
+  return !msg;
+}
+Object.keys(rules).forEach(id => { const el = $('#' + id); el.addEventListener('blur', () => { if (el.value || el.type === 'checkbox') check(id); }); el.addEventListener('input', () => { if (el.getAttribute('aria-invalid') === 'true') check(id); }); });
+
+function show(kind, title, text, extra = '') {
+  status.className = 'status on ' + kind;
+  status.innerHTML = `<strong>${title}</strong><p>${text}</p>${extra}`;
+}
+function summary(d) {
+  return `Interesse em patrocínio - Iron Stage G55\n\nNome: ${d.nome}\nEmpresa: ${d.empresa}\nE-mail: ${d.email}\nTelefone: ${d.telefone || '-'}\nCota: ${d.cota}\n\n${d.mensagem || ''}`;
+}
+
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  const okAll = Object.keys(rules).map(check).every(Boolean);
+  if (!okAll) { const first = form.querySelector('[aria-invalid="true"]'); first && first.focus(); show('fail', 'Faltam alguns dados.', 'Corrija os campos marcados em vermelho e envie de novo.'); return; }
+  const data = Object.fromEntries(new FormData(form)); data.autorizo = 'sim';
+  const btn = $('#send'); btn.disabled = true; btn.textContent = 'Enviando…';
+  try {
+    if (FORM_ENDPOINT) {
+      const r = await fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      show('ok', 'Mensagem enviada.', `Obrigado, ${data.nome.split(' ')[0]}! A produção vai responder no e-mail ${data.email}.`);
+      form.reset();
+    } else if (FORM_EMAIL) {
+      location.href = `mailto:${FORM_EMAIL}?subject=${encodeURIComponent('Patrocínio Iron Stage G55 - ' + data.cota)}&body=${encodeURIComponent(summary(data))}`;
+      show('ok', 'Seu aplicativo de e-mail foi aberto.', 'Confira a mensagem pronta e toque em enviar para concluir.');
+    } else {
+      show('warn', 'O envio ainda não está ligado.', 'Esta é uma versão de apresentação: o canal oficial da produção entra na versão final. Você pode copiar a mensagem pronta abaixo.', '<div class="row" style="margin-top:12px"><button type="button" class="btn line" id="copy">Copiar mensagem</button></div>');
+      $('#copy').onclick = async () => { try { await navigator.clipboard.writeText(summary(data)); $('#copy').textContent = 'Mensagem copiada'; } catch (err) { prompt('Copie a mensagem:', summary(data)); } };
+    }
+  } catch (err) {
+    show('fail', 'Não foi possível enviar agora.', 'Verifique sua conexão e tente de novo em instantes.');
+  } finally { btn.disabled = false; btn.textContent = 'Enviar mensagem'; }
+});
+})();
+</script>
+</body>
+</html>
